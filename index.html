@@ -2,7 +2,8 @@
 <html lang="it">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<meta name="theme-color" content="#1b232a">
 <meta name="description" content="Pelio 6, residenze private in Via Pelio, Genova.">
 <meta property="og:image" content="img/pelio6-facciata-giorno.webp">
 <title>Via Pelio Genova</title>
@@ -302,6 +303,56 @@ footer .legal{margin-top:var(--space-15);padding-top:var(--space-6);border-top:1
 .slide .pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease-palazzo)}
 .slide:hover .pic img{transform:scale(1.03)}
 .stage::before{content:"";position:absolute;inset:0;background:url(img/pelio6-aerea-giorno.webp) center/cover;opacity:.1;pointer-events:none}
+/* mobile feel: native touch behaviour (mobile-native) */
+html{-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%}
+a,button,[role=button],label,select,input,.slab-g{touch-action:manipulation}
+button,.pill,.p6-btn,.round,.p6-nav__menu{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.p6-btn:active,.pill:active,.round:active,.p6-nav__menu:active{transform:scale(.97)}
+.track{overscroll-behavior-x:contain}
+.more-res{margin-top:var(--space-8)}
+@media (hover:none){
+  .p6-btn--outline:hover{background:transparent;border-color:var(--line-strong);color:var(--ink)}
+  .p6-btn--solid:hover{background:var(--oro);border-color:var(--oro)}
+  .p6-btn--rosso:hover{background:var(--rosso-genova);border-color:var(--rosso-genova)}
+  .on-dark .p6-btn--outline:hover,.p6-btn--outline.p6-dark:hover{background:transparent;border-color:var(--oro);color:var(--panna)}
+  .p6-btn:hover .p6-roll>span:first-child{transform:none}
+  .p6-btn:hover .p6-roll>span+span{transform:translateY(100%)}
+  .p6-link:hover .p6-arrow{transform:none}
+  .p6-index__item:hover .p6-index__label{transform:none}
+  .slide:hover .pic img{transform:none}
+  .round:hover{background:transparent;color:var(--panna)}
+}
+@media (pointer:coarse){
+  .pill{min-height:44px;padding:14px 18px}
+  .p6-nav__menu{min-width:44px;min-height:44px;justify-content:center}
+  .p6-link{min-height:44px;display:inline-flex;align-items:center;padding-block:0}
+  .p6-link::after{bottom:8px}
+  .sun input{height:44px}
+  .radios label,.consent{min-height:44px;align-items:center}
+  .radios input,.consent input{width:22px;height:22px;margin:0}
+  .round{min-width:44px;min-height:44px}
+  .radios input,.consent input{flex:none}
+  .p6-nav__mark{padding-block:14px}
+  .p6-nav .p6-btn{min-height:44px}
+  footer a{display:inline-block;padding-block:12px}
+}
+@media (max-width:900px){.stage{order:-1}}
+@media (max-width:768px){
+  .photo-band{height:70svh}
+  .photo-band::after{height:75%;background:linear-gradient(0deg,rgba(20,27,32,.88) 30%,rgba(20,27,32,0))}
+  .scroll-x{overflow:visible}
+  table{min-width:0}
+  table,tbody,tr,td{display:block}
+  thead{display:none}
+  tr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 12px;padding:18px 0 10px;border-bottom:1px solid var(--line-inverse)}
+  td{border:0;padding:0;white-space:normal}
+  td{font-size:14px}
+  td::before{content:attr(data-label);display:block;font:400 11px/1.4 var(--font-sans);letter-spacing:.2em;text-transform:uppercase;color:var(--oro);margin-bottom:2px}
+  td.res{grid-column:1/-1}
+  td.res::before,td.act::before{display:none}
+  td.act{grid-column:1/-1}
+  td.act:empty{display:none}
+}
 /* scroll motion (only runs when JS adds .motion; reduced-motion users get the static page) */
 .motion .pre{opacity:0;transform:translateY(24px)}
 .motion .rv{transition:opacity 1.1s var(--ease-palazzo),transform 1.1s var(--ease-palazzo);transition-delay:var(--d,0s)}
@@ -450,6 +501,7 @@ footer .legal{margin-top:var(--space-15);padding-top:var(--space-6);border-top:1
           <tbody id="rows"></tbody>
         </table>
       </div>
+      <button type="button" class="p6-btn p6-btn--outline p6-dark more-res" id="moreRes" hidden>Mostra tutte le residenze</button>
     </div>
   </div>
 </section>
@@ -607,14 +659,19 @@ footer .legal{margin-top:var(--space-15);padding-top:var(--space-6);border-top:1
   const S={rooms:"all",view:"all",status:"all",floor:null};
   const match=u=>(S.rooms==="all"||(S.rooms==="4"?u.rooms>=4:u.rooms==+S.rooms))&&(S.view==="all"||u.view===S.view)&&(S.status==="all"||u.status===S.status);
   const rows=document.getElementById("rows");
+  const moreBtn=document.getElementById("moreRes");
+  moreBtn.addEventListener("click",()=>{S.all=true;render()});
+  matchMedia("(max-width:768px)").addEventListener("change",()=>render());
   function render(){
     rows.innerHTML="";
     const list=units.filter(u=>match(u)&&(S.floor==null||u.floor===S.floor));
     if(!list.length)rows.innerHTML='<tr><td colspan="9" style="opacity:.8">Nessuna residenza corrisponde ai filtri.</td></tr>';
-    for(const u of list){
+    const short=matchMedia("(max-width:768px)").matches&&!S.all&&S.floor==null&&list.length>8;
+    moreBtn.hidden=!short;moreBtn.textContent=`Mostra tutte le residenze (${list.length})`;
+    for(const u of (short?list.slice(0,8):list)){
       const tr=document.createElement("tr");if(S.floor===u.floor)tr.className="is-active";
       const sc=u.status==="Prenotata"?"status-reserved":u.status==="Venduta"?"status-sold":"";
-      tr.innerHTML=`<td class="res">${u.id}</td><td>${u.floor}</td><td>${u.rooms}${u.pent?" · attico":""}</td><td>${u.int}</td><td>${u.out}</td><td>${u.view}</td><td>Su richiesta</td><td class="${sc}">${u.status}</td><td>${u.status==="Venduta"?"":'<a class="p6-link" href="#inquire">Planimetria<svg class="p6-arrow"><use href="#arrow"/></svg></a>'}</td>`;
+      tr.innerHTML=`<td class="res">${u.id}</td><td data-label="Piano">${u.floor}</td><td data-label="Locali">${u.rooms}${u.pent?" · attico":""}</td><td data-label="Interni m²">${u.int}</td><td data-label="Terrazzo m²">${u.out}</td><td data-label="Vista">${u.view}</td><td data-label="Prezzo">Su richiesta</td><td data-label="Stato" class="${sc}">${u.status}</td><td class="act">${u.status==="Venduta"?"":'<a class="p6-link" href="#inquire">Planimetria<svg class="p6-arrow"><use href="#arrow"/></svg></a>'}</td>`;
       rows.appendChild(tr);
     }
     paint();
@@ -775,13 +832,14 @@ footer .legal{margin-top:var(--space-15);padding-top:var(--space-6);border-top:1
       const y=scrollY,H=document.documentElement.scrollHeight-vh();
       prog.style.transform=`scaleX(${H>0?y/H:0})`;
       if(y<vh()*1.2){heroPhoto.style.transform=`translateY(${y*0.3}px) scale(${1+y/vh()*0.06})`;heroArt.style.transform=`translateY(${y*-0.12}px)`;heroTxt.style.transform=`translateY(${y*0.18}px)`;heroTxt.style.opacity=String(Math.max(0,1-y/(vh()*0.9)))}
-      drifts.forEach(d=>{const p=prog01(d.closest("section")||d);d.style.transform=`translateX(${(0.5-p)*14*d.dataset.dir}vw)`});
+      const wide=innerWidth>900;
+      drifts.forEach(d=>{const p=prog01(d.closest("section")||d);d.style.transform=wide?`translateX(${(0.5-p)*14*d.dataset.dir}vw)`:""});
       if(radici){const p=prog01(radici.closest("section"));radici.style.letterSpacing=`${-0.04+p*0.1}em`}
       // exploded floors: the building opens up as you scroll through the explorer, then settles
       const pe=prog01(explorer.querySelector(".stage"));const open=Math.sin(Math.PI*Math.min(1,pe*1.25));
       slabGs.forEach((g,i)=>g.setAttribute("transform",`translate(0 ${-i*open*12})`));
       const pb=document.querySelector(".pb-img");if(pb){const p=prog01(pb.parentElement);pb.style.transform=`translateY(${(p-0.5)*-10}%)`}
-      if(track){const p=prog01(track);track.style.transform=`translateX(${(0.5-p)*80}px)`}
+      if(track){const p=prog01(track);track.style.transform=wide?`translateX(${(0.5-p)*80}px)`:""}
     }
     addEventListener("scroll",()=>{if(!ticking){ticking=true;requestAnimationFrame(frame)}},{passive:true});
     addEventListener("resize",frame);frame();
