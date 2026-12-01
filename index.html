@@ -213,6 +213,13 @@ td .p6-link{padding:4px 0 8px}
 /* location */
 .loc-panel{position:relative;aspect-ratio:4/5;max-width:100%;border-radius:var(--radius-sm);background:var(--ardesia);overflow:hidden}
 .loc-panel svg{position:absolute;inset:0;width:100%;height:100%}
+.map-views{position:absolute;top:var(--space-6);right:var(--space-6);z-index:1}
+.map-views .pill{padding:8px 12px;font-size:11px}
+.loc-panel .pin{cursor:pointer;outline:none;transition:opacity .4s var(--ease-palazzo)}
+.loc-panel .pin:focus-visible circle:first-child{stroke:var(--lanterna);stroke-width:1}
+.loc-panel svg text{pointer-events:none}
+.loc-note{margin-top:var(--space-4)}
+@media (max-width:768px){#places .p6-index__item{flex-wrap:wrap;row-gap:6px}#places .p6-index__meta{flex-basis:100%;margin-left:calc(2.4em*11/11 + 26px + var(--space-6) - 26px)}}
 .loc-panel .caption{position:absolute;left:var(--space-6);bottom:var(--space-6);right:var(--space-6);color:var(--panna)}
 
 /* statement band */
@@ -515,10 +522,12 @@ button,.pill,.p6-btn,.round,.p6-nav__menu{user-select:none;-webkit-user-select:n
         <p class="eyebrow">Nei dintorni</p>
         <ul class="p6-index" id="places"></ul>
         <p class="body muted" style="margin-top:var(--space-8)" id="placeText"></p>
+        <p class="caption muted loc-note">Distanze in linea d’aria da Via Pelio, Sturla; tempi stimati su percorso stradale.</p>
       </div>
-      <figure class="loc-panel" aria-label="Mappa schematica provvisoria">
-        <svg id="map" viewBox="0 0 400 500" aria-hidden="true"></svg>
-        <figcaption class="caption" id="mapCap">Mappa schematica · tempi da misurare</figcaption>
+      <figure class="loc-panel" aria-label="Mappa di Sturla e Genova con i luoghi vicini">
+        <svg id="map" viewBox="0 0 400 500"></svg>
+        <div class="pills map-views" role="group" aria-label="Scala della mappa"><button type="button" class="pill" data-view="q" aria-pressed="true">Quartiere</button><button type="button" class="pill" data-view="c" aria-pressed="false">Città</button></div>
+        <figcaption class="caption" id="mapCap">Mappa</figcaption>
       </figure>
     </div>
   </div>
@@ -716,36 +725,79 @@ button,.pill,.p6-btn,.round,.p6-nav__menu{user-select:none;-webkit-user-select:n
   sun.addEventListener("input",()=>{so.textContent=`${String(sun.value).padStart(2,"0")}:00`;paint()});
   render();
 
-  /* location index (Belgrade Arbor pattern: list with walking times drives the image) */
+  /* location: real coordinates, distances computed in the page (haversine), map drives and is driven by the list */
+  const SITE={lat:44.3975,lng:8.9795};// Via Pelio, Sturla (16147) - approximate, refine with the civic number
   const places=[
-    {n:"Porto Antico",d:"Il porto storico, l’Acquario e la passeggiata sul mare.",x:110,y:300},
-    {n:"Via Garibaldi",d:"La Strada Nuova e i Palazzi dei Rolli, patrimonio UNESCO.",x:170,y:240},
-    {n:"Piazza De Ferrari",d:"Il cuore della città, con il Teatro Carlo Felice.",x:215,y:255},
-    {n:"Brignole",d:"Stazione ferroviaria con treni regionali e nazionali.",x:270,y:230},
-    {n:"Boccadasse",d:"Il borgo marinaro sul levante cittadino.",x:340,y:330},
-    {n:"Aeroporto",d:"Aeroporto Cristoforo Colombo di Genova.",x:40,y:330}
+    {n:"Stazione di Sturla",d:"Treni regionali verso Brignole, Nervi e la Riviera di Levante.",lat:44.3963,lng:8.9772,mode:"walk"},
+    {n:"Spiaggia di Sturla",d:"La spiaggia alla foce del torrente, con stabilimenti e passeggiata a mare.",lat:44.3945,lng:8.9788,mode:"walk"},
+    {n:"Boccadasse",d:"Il borgo marinaro dei pescatori, in fondo a Corso Italia.",lat:44.3913,lng:8.9724,mode:"walk"},
+    {n:"Passeggiata di Nervi",d:"Due chilometri di passeggiata sugli scogli, tra i parchi e il mare.",lat:44.3812,lng:9.0368,mode:"car"},
+    {n:"Stazione Brignole",d:"Stazione principale del Levante, con Frecce e Intercity.",lat:44.4066,lng:8.9466,mode:"car"},
+    {n:"Piazza De Ferrari",d:"Il cuore della città, con il Teatro Carlo Felice e Palazzo Ducale.",lat:44.4071,lng:8.9339,mode:"car"},
+    {n:"Porto Antico",d:"Il porto storico, l’Acquario e la passeggiata sul mare.",lat:44.4100,lng:8.9265,mode:"car"},
+    {n:"Aeroporto",d:"Aeroporto Cristoforo Colombo di Genova.",lat:44.4133,lng:8.8375,mode:"car"}
   ];
+  const hav=(a,b)=>{const R=6371000,r=Math.PI/180,dl=(b.lat-a.lat)*r,dg=(b.lng-a.lng)*r;const h=Math.sin(dl/2)**2+Math.cos(a.lat*r)*Math.cos(b.lat*r)*Math.sin(dg/2)**2;return 2*R*Math.asin(Math.sqrt(h))};
+  const fmtD=m=>m<1000?`${Math.round(m/10)*10} m`:`${(m/1000).toFixed(1).replace(".",",")} km`;
+  places.forEach(p=>{p.m=hav(SITE,p);
+    // walking: street distance ~1.3x straight line at 80 m/min; car: ~1.4x at ~25 km/h in town, ~42 km/h when the trip uses the motorway
+    p.t=p.mode==="walk"?Math.max(1,Math.round(p.m*1.3/80)):Math.max(3,Math.round(p.m*1.4/(p.m>8000?700:416)));
+    p.meta=`${fmtD(p.m)} · ${p.t} min ${p.mode==="walk"?"a piedi":"in auto"}`});
+  // schematic Genova coastline (lng,lat), west to east
+  const coast=[[8.80,44.418],[8.835,44.408],[8.87,44.410],[8.895,44.405],[8.905,44.404],[8.918,44.408],[8.926,44.411],[8.934,44.404],[8.943,44.398],[8.950,44.393],[8.957,44.391],[8.965,44.391],[8.972,44.3905],[8.976,44.3925],[8.979,44.3935],[8.986,44.392],[8.993,44.390],[9.005,44.387],[9.015,44.385],[9.025,44.383],[9.037,44.380],[9.06,44.378]];
+  const VIEWS={q:{c:{lat:44.3948,lng:8.9775},span:2200},c:{c:{lat:44.402,lng:8.94},span:21000}};// span = metres across the 400px width
+  let view="q";
   const pl=document.getElementById("places"),pt=document.getElementById("placeText"),mc=document.getElementById("mapCap");
   const map=document.getElementById("map");
-  el("path",{d:"M0 330 C80 320 120 350 200 340 C280 330 330 365 400 350 L400 500 L0 500Z",fill:C.mare},map);
-  ["M0 120 L400 160","M60 0 L140 330","M230 0 L250 330","M0 230 L400 250","M330 40 L360 340"].forEach(d=>el("path",{d,stroke:C.panna,opacity:.14,"stroke-width":1,fill:"none"},map));
-  const home={x:250,y:170};
-  const ring=el("circle",{cx:home.x,cy:home.y,r:26,fill:"none",stroke:C.oro,"stroke-width":1},map);
-  el("circle",{cx:home.x,cy:home.y,r:4,fill:C.oro},map);
-  const hl=el("text",{x:home.x+34,y:home.y+4,fill:C.oro,"font-family":"Work Sans, sans-serif","font-size":11,"letter-spacing":"2"},map);hl.textContent="PELIO 6";
-  const route=el("line",{stroke:C.lant,"stroke-width":1,"stroke-dasharray":"3 4"},map);
-  const dots=places.map(p=>el("circle",{cx:p.x,cy:p.y,r:3.5,fill:C.panna,opacity:.6},map));
+  const proj=(p)=>{const v=VIEWS[view],k=400/v.span,r=Math.PI/180;return [200+(p.lng-v.c.lng)*r*6371000*Math.cos(v.c.lat*r)*k,250-(p.lat-v.c.lat)*r*6371000*k]};
+  const sea=el("path",{fill:C.mare},map);
+  const grid=el("g",{stroke:C.panna,opacity:.1,"stroke-width":1},map);
+  const route=el("line",{stroke:C.lant,"stroke-width":1.2,"stroke-dasharray":"3 4"},map);
+  const scale=el("g",{},map),scaleL=el("line",{stroke:C.panna,"stroke-width":1,opacity:.6},scale),scaleT=el("text",{fill:C.panna,opacity:.7,"font-family":"Work Sans, sans-serif","font-size":10,"letter-spacing":"1.5"},scale);
+  const ring=el("circle",{r:22,fill:"none",stroke:C.oro,"stroke-width":1},map),hdot=el("circle",{r:4,fill:C.oro},map);
+  const hl=el("text",{fill:C.oro,"font-family":"Work Sans, sans-serif","font-size":11,"letter-spacing":"2"},map);hl.textContent="PELIO 6";
+  const pins=places.map((p,i)=>{
+    const g=el("g",{class:"pin",tabindex:"0",role:"button","aria-label":`${p.n}, ${p.meta}`},map);
+    el("circle",{r:20,fill:"transparent"},g);
+    const dot=el("circle",{r:4,fill:C.panna},g);
+    const lab=el("text",{y:-12,"text-anchor":"middle",fill:C.panna,"font-family":"Work Sans, sans-serif","font-size":10.5,"letter-spacing":"1.2"},g);lab.textContent=p.n.toUpperCase();
+    const act=()=>setPlace(i,true);
+    g.addEventListener("click",act);g.addEventListener("mouseenter",act);g.addEventListener("focus",act);
+    g.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();act()}});
+    return {g,dot,lab};
+  });
+  const vbtn=[...document.querySelectorAll("[data-view]")];
+  vbtn.forEach(b=>b.addEventListener("click",()=>{view=b.dataset.view;draw()}));
   let cur=0;
-  function setPlace(i){
-    cur=i;[...pl.querySelectorAll(".p6-index__item")].forEach((b,j)=>b.toggleAttribute("aria-current",j===i)||b.setAttribute("aria-current",j===i?"true":"false"));
+  function draw(){
+    vbtn.forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.view===view)));
+    const cs=coast.map(([lng,lat])=>proj({lat,lng}));
+    sea.setAttribute("d","M"+cs.map(p=>p.map(n=>n.toFixed(1)).join(" ")).join(" L")+" L2000 2000 L-2000 2000Z");
+    grid.innerHTML="";const step=view==="q"?500:2000,k=400/VIEWS[view].span;
+    for(let x=200%(step*k);x<400;x+=step*k)el("line",{x1:x,y1:0,x2:x,y2:500},grid);
+    for(let y=250%(step*k);y<500;y+=step*k)el("line",{x1:0,y1:y,x2:400,y2:y},grid);
+    const bar=view==="q"?500:2000;scaleL.setAttribute("x1",24);scaleL.setAttribute("x2",24+bar*k);scaleL.setAttribute("y1",76);scaleL.setAttribute("y2",76);scaleT.setAttribute("x",24);scaleT.setAttribute("y",68);scaleT.textContent=fmtD(bar).toUpperCase();
+    const [hx,hy]=proj(SITE);[ring,hdot].forEach(c=>{c.setAttribute("cx",hx);c.setAttribute("cy",hy)});const rr=view==="q"?22:12;ring.setAttribute("r",rr);hl.setAttribute("text-anchor","middle");hl.setAttribute("x",hx);hl.setAttribute("y",hy-rr-10);
+    places.forEach((p,i)=>{const [x,y]=proj(p),inView=x>-10&&x<410&&y>-10&&y<510&&!(view==="c"&&p.m<1500);const P=pins[i];P.g.firstChild.setAttribute("r",view==="q"?20:10);
+      P.g.setAttribute("transform",`translate(${x.toFixed(1)} ${y.toFixed(1)})`);P.g.style.display=inView?"":"none";
+      const on=i===cur;P.dot.setAttribute("r",on?6.5:4);P.dot.setAttribute("fill",on?C.lant:C.panna);P.g.style.opacity=on?1:.75;
+      P.lab.style.display=on?"":"none";P.lab.setAttribute("y",y<hy?-14:24);
+      P.lab.setAttribute("fill",on?C.lant:C.panna);
+      // keep labels inside the panel
+      P.lab.setAttribute("text-anchor",x<90?"start":x>310?"end":"middle");P.lab.setAttribute("x",x<90?-6:x>310?6:0);
+      if(on){route.setAttribute("x1",hx);route.setAttribute("y1",hy);route.setAttribute("x2",x);route.setAttribute("y2",y)}});
+  }
+  function setPlace(i,fromMap){
+    cur=i;const p=places[i];
     pl.querySelectorAll(".p6-index__item").forEach((b,j)=>{if(j===i)b.setAttribute("aria-current","true");else b.removeAttribute("aria-current")});
-    dots.forEach((d,j)=>{d.setAttribute("fill",j===i?C.lant:C.panna);d.setAttribute("r",j===i?6:3.5);d.setAttribute("opacity",j===i?1:.6)});
-    route.setAttribute("x1",home.x);route.setAttribute("y1",home.y);route.setAttribute("x2",places[i].x);route.setAttribute("y2",places[i].y);
-    pt.textContent=places[i].d;mc.textContent=`${places[i].n} · mappa schematica, tempo a piedi da misurare`;
+    const [x,y]=proj(p);if(x<0||x>400||y<0||y>500)view="c";
+    if(!fromMap&&view==="c"&&p.m<1500)view="q";
+    pt.textContent=p.d;mc.textContent=`${p.n} · ${p.meta}`;
+    draw();
   }
   places.forEach((p,i)=>{
     const li=document.createElement("li");
-    li.innerHTML=`<button type="button" class="p6-index__item"><span class="p6-index__num" aria-hidden="true">${String(i+1).padStart(2,"0")}</span><span class="p6-index__label">${p.n}</span><span class="p6-index__meta">— min</span></button>`;
+    li.innerHTML=`<button type="button" class="p6-index__item"><span class="p6-index__num" aria-hidden="true">${String(i+1).padStart(2,"0")}</span><span class="p6-index__label">${p.n}</span><span class="p6-index__meta">${p.meta}</span></button>`;
     const b=li.firstChild;b.addEventListener("click",()=>setPlace(i));b.addEventListener("mouseenter",()=>setPlace(i));b.addEventListener("focus",()=>setPlace(i));
     pl.appendChild(li);
   });
