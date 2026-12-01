@@ -393,6 +393,34 @@ button,.pill,.p6-btn,.round,.p6-nav__menu{user-select:none;-webkit-user-select:n
 .amen-list li{font:300 15px/1.4 var(--font-sans);color:var(--ink);padding:12px 0;border-bottom:1px solid var(--line)}
 @media (hover:hover) and (pointer:fine){.amen:hover .amen-pic img{transform:scale(1.03)}}
 @media (max-width:900px){.serv-head{grid-template-columns:minmax(0,1fr);margin-bottom:var(--space-15)}.amen{grid-template-columns:minmax(0,1fr);gap:var(--space-8)}.amen--rev .amen-pic{order:0}.amen+.amen{margin-top:var(--space-15)}}
+/* payment timeline */
+.timeline{margin-top:var(--space-20);padding-top:var(--space-15);border-top:1px solid var(--line-inverse)}
+.tl-head{display:flex;justify-content:space-between;align-items:flex-end;gap:var(--space-6);flex-wrap:wrap;margin-bottom:var(--space-15)}
+.tl-head .flabel{margin:0 0 var(--space-4)}.tl-head .title{color:var(--panna);margin:0}.tl-head .caption{color:var(--panna);opacity:.8;margin:0;max-width:460px}
+.tl-wrap{position:relative}
+.tl-bar{position:relative;height:1px;background:var(--line-inverse)}
+.tl-build{position:absolute;top:-1px;height:3px;left:0;width:calc(100% * 5 / 6);background:rgba(196,162,106,.45);border-radius:var(--radius-pill)}
+.motion .tl-build{transform-origin:left;transform:scaleX(0);transition:transform 1.6s var(--ease-palazzo)}
+.motion .timeline.in .tl-build{transform:scaleX(1)}
+.tl-steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:0}
+.tl-step{position:relative;display:flex;flex-direction:column;gap:8px;padding:44px var(--space-6) 0 0}
+.tl-dot{position:absolute;top:-6px;left:0;width:13px;height:13px;border-radius:50%;background:var(--persiana);border:1px solid var(--oro);transition:background-color .5s var(--ease-palazzo)}
+.tl-step:last-child .tl-dot,.tl-step:hover .tl-dot{background:var(--oro)}
+.tl-gap{position:absolute;top:-30px;right:100%;width:100%;text-align:center;font:400 11px/1 var(--font-sans);letter-spacing:.14em;color:var(--panna);opacity:.7}
+.tl-when{font:400 11px/1 var(--font-sans);letter-spacing:.2em;text-transform:uppercase;color:var(--oro)}
+.tl-what{font:300 22px/1.15 var(--font-serif);color:var(--panna)}
+.tl-desc{font:300 13px/1.5 var(--font-sans);color:var(--panna);opacity:.75}
+@media (max-width:1100px){.tl-what{font-size:19px}.tl-step{padding-right:var(--space-4)}}
+@media (max-width:900px){
+  .tl-bar{position:absolute;left:6px;top:0;bottom:0;width:1px;height:auto}
+  .tl-build{top:0;height:calc(100% - 60px);left:-1px;width:3px}
+  .motion .tl-build{transform-origin:top;transform:scaleY(0)}
+  .motion .timeline.in .tl-build{transform:scaleY(1)}
+  .tl-steps{grid-template-columns:minmax(0,1fr);gap:var(--space-10)}
+  .tl-step{padding:0 0 0 36px}
+  .tl-dot{top:2px}
+  .tl-gap{position:static;width:auto;text-align:left;order:-1;margin-bottom:-2px}
+}
 /* scroll motion (only runs when JS adds .motion; reduced-motion users get the static page) */
 .motion .pre{opacity:0;transform:translateY(24px)}
 .motion .rv{transition:opacity 1.1s var(--ease-palazzo),transform 1.1s var(--ease-palazzo);transition-delay:var(--d,0s)}
@@ -653,8 +681,22 @@ button,.pill,.p6-btn,.round,.p6-nav__menu{user-select:none;-webkit-user-select:n
       </ol>
       <div class="plan-note">
         <p class="caption">Percentuali da confermare. Ogni somma versata prima del rogito è garantita da fideiussione bancaria, e al rogito viene consegnata la polizza decennale postuma, come previsto per gli immobili da costruire (D.Lgs. 122/2005).</p>
-        <a class="p6-link" href="#inquire">Richiedi il permesso di costruire<svg class="p6-arrow"><use href="#arrow"/></svg></a>
+        <a class="p6-link" href="#inquire">Richiedi il piano dettagliato<svg class="p6-arrow"><use href="#arrow"/></svg></a>
       </div>
+    </div>
+  </div>
+  <div class="inner timeline" aria-labelledby="h-tl">
+    <div class="tl-head"><div><p class="flabel">Dal primo scavo alle chiavi</p><h3 id="h-tl" class="title">Avanzamento del cantiere</h3></div><p class="caption">Tappe e durate indicative dall’avvio dei lavori, da confermare con il cronoprogramma del cantiere.</p></div>
+    <div class="tl-wrap">
+      <div class="tl-bar" aria-hidden="true"><span class="tl-build"></span></div>
+      <ol class="tl-steps">
+        <li class="tl-step"><span class="tl-dot" aria-hidden="true"></span><span class="tl-when">Mese 0</span><span class="tl-what">Avvio cantiere</span><span class="tl-desc">Permesso di costruire, recinzione e allestimento del cantiere.</span></li>
+        <li class="tl-step"><span class="tl-dot" aria-hidden="true"></span><span class="tl-gap">+4 mesi</span><span class="tl-when">Mese 4</span><span class="tl-what">Scavi e fondazioni</span><span class="tl-desc">Opere di contenimento del terreno e fondazioni.</span></li>
+        <li class="tl-step"><span class="tl-dot" aria-hidden="true"></span><span class="tl-gap">+8 mesi</span><span class="tl-when">Mese 12</span><span class="tl-what">Struttura completata</span><span class="tl-desc">Telaio in cemento armato, solai e copertura.</span></li>
+        <li class="tl-step"><span class="tl-dot" aria-hidden="true"></span><span class="tl-gap">+6 mesi</span><span class="tl-when">Mese 18</span><span class="tl-what">Facciate e impianti</span><span class="tl-desc">Pietra in facciata, serramenti, impianti e ascensori.</span></li>
+        <li class="tl-step"><span class="tl-dot" aria-hidden="true"></span><span class="tl-gap">+6 mesi</span><span class="tl-when">Mese 24</span><span class="tl-what">Finiture e spazi comuni</span><span class="tl-desc">Interni delle residenze, hall, palestra e giardini.</span></li>
+        <li class="tl-step"><span class="tl-dot" aria-hidden="true"></span><span class="tl-gap">+3 mesi</span><span class="tl-when">Mese 27</span><span class="tl-what">Agibilità e consegna</span><span class="tl-desc">Collaudi, certificato di agibilità, rogito e chiavi.</span></li>
+      </ol>
     </div>
   </div>
 </section>
@@ -929,7 +971,7 @@ g.addEventListener("mouseleave",()=>{delete g.dataset.h;paint()});
     document.documentElement.classList.add("motion");
     const vh=()=>innerHeight;
     // reveal on entry: only elements that start below the fold are hidden, so the first screen is always complete
-    const targets=[...document.querySelectorAll("main .eyebrow, main h2, main .headline, main .lead, main .body, main .p6-link, main .p6-btn, .stats .p6-stat, .p6-index>li, .p6-plan__row, .mat, .amen-pic, .amen-list li, .loc-panel, .stage-wrap, .res-list, form .p6-field, footer .top, footer .legal")].filter(t=>!t.closest("table"));
+    const targets=[...document.querySelectorAll("main .eyebrow, main h2, main .headline, main .lead, main .body, main .p6-link, main .p6-btn, .stats .p6-stat, .p6-index>li, .p6-plan__row, .tl-step, .mat, .amen-pic, .amen-list li, .loc-panel, .stage-wrap, .res-list, form .p6-field, footer .top, footer .legal")].filter(t=>!t.closest("table"));
     const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.remove("pre");io.unobserve(e.target)}}),{rootMargin:"0px 0px -8% 0px"});
     const groupDelay=new Map();
     targets.forEach(t=>{
@@ -940,7 +982,7 @@ g.addEventListener("mouseleave",()=>{delete g.dataset.h;paint()});
     });
     // scroll-linked layers
     const drifts=[...document.querySelectorAll(".display-lg, .display-sm, .display-xl")].filter(e=>!e.closest(".hero"));
-    drifts.forEach((d,i)=>{d.classList.add("drift");d.dataset.dir=(d.classList.contains("right")?-1:1)});
+    
     const heroPhoto=document.getElementById("heroPhoto"),heroArt=document.querySelector(".arch"),heroTxt=document.querySelector(".hero > div");
     const track=document.getElementById("track"),explorer=document.getElementById("explorer"),prog=document.getElementById("progress");
     const slabGs=[...document.querySelectorAll("#massing .slab-g")];
@@ -952,7 +994,7 @@ g.addEventListener("mouseleave",()=>{delete g.dataset.h;paint()});
       prog.style.transform=`scaleX(${H>0?y/H:0})`;
       if(y<vh()*1.2){heroPhoto.style.transform=`translateY(${y*0.3}px) scale(${1+y/vh()*0.06})`;heroArt.style.transform=`translateY(${y*-0.12}px)`;heroTxt.style.transform=`translateY(${y*0.18}px)`;heroTxt.style.opacity=String(Math.max(0,1-y/(vh()*0.9)))}
       const wide=innerWidth>900;
-      drifts.forEach(d=>{const p=prog01(d.closest("section")||d);d.style.transform=wide?`translateX(${(0.5-p)*14*d.dataset.dir}vw)`:""});
+      
       // exploded floors: the building opens up as you scroll through the explorer, then settles
       const pe=prog01(explorer.querySelector(".stage"));const open=Math.sin(Math.PI*Math.min(1,pe*1.25));
       slabGs.forEach((g,i)=>g.setAttribute("transform",`translate(0 ${-i*open*12})`));
@@ -962,6 +1004,9 @@ g.addEventListener("mouseleave",()=>{delete g.dataset.h;paint()});
     addEventListener("scroll",()=>{if(!ticking){ticking=true;requestAnimationFrame(frame)}},{passive:true});
     addEventListener("resize",frame);frame();
   }
+  /* timeline build bar */
+  (()=>{const t=document.querySelector(".timeline");if(!t)return;if(!("IntersectionObserver" in window)){t.classList.add("in");return}
+    const o=new IntersectionObserver(es=>{if(es[0].isIntersecting){t.classList.add("in");o.disconnect()}},{rootMargin:"0px 0px -20% 0px"});o.observe(t)})();
   /* form (preview only) */
   const form=document.getElementById("form");
   form.addEventListener("submit",e=>{
