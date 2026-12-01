@@ -274,9 +274,12 @@ td .p6-link{padding:4px 0 8px}
 
 /* plan */
 .plan-note{margin-top:var(--space-10);display:grid;gap:var(--space-4)}
-.plan-pic{margin:var(--space-10) 0 0;aspect-ratio:4/3;border-radius:var(--radius-sm);overflow:hidden;background:var(--ardesia)}
-.plan-pic img{width:100%;height:100%;object-fit:cover;display:block}
-@media (max-width:900px){.plan-pic{aspect-ratio:16/10;margin-top:var(--space-8)}}
+.plan-head{margin-bottom:var(--space-15)}
+.plan-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--space-15);align-items:stretch}
+.plan-pic{margin:0;min-height:420px;border-radius:var(--radius-sm);overflow:hidden;background:var(--ardesia);position:relative}
+.plan-pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.plan-side .plan-note{margin-top:var(--space-8)}
+@media (max-width:900px){.plan-head{margin-bottom:var(--space-10)}.plan-grid{grid-template-columns:minmax(0,1fr);gap:var(--space-10)}.plan-pic{min-height:0;aspect-ratio:16/10}}
 .plan-note .caption{color:var(--panna);max-width:520px}
 
 /* form */
@@ -698,13 +701,14 @@ button,.pill,.p6-btn,.round,.p6-nav__menu{user-select:none;-webkit-user-select:n
 
 <!-- PAYMENT PLAN · persiana -->
 <section class="band b-persiana on-dark" id="plan" aria-labelledby="h-plan">
-  <div class="inner split" style="align-items:start">
-    <div>
+  <div class="inner">
+    <div class="plan-head">
       <p class="eyebrow">Modalità di pagamento</p>
       <h2 id="h-plan" class="display-sm oro">Piano dei pagamenti</h2>
-      <figure class="plan-pic"><img src="img/pelio6-r4-sera.webp" alt="Render di Pelio 6 al tramonto visto dall’alto, con le finestre accese e le terrazze sul tetto" width="1536" height="1024" loading="lazy"></figure>
     </div>
-    <div>
+    <div class="plan-grid">
+    <figure class="plan-pic"><img src="img/pelio6-r4-sera.webp" alt="Render di Pelio 6 al tramonto visto dall’alto, con le finestre accese e le terrazze sul tetto" width="1536" height="1024" loading="lazy"></figure>
+    <div class="plan-side">
       <ol class="p6-plan">
         <li class="p6-plan__row"><span class="p6-plan__label">Prenotazione</span><span class="p6-plan__pct">00%</span></li>
         <li class="p6-plan__row"><span class="p6-plan__label">Contratto preliminare</span><span class="p6-plan__pct">00%</span></li>
@@ -716,6 +720,7 @@ button,.pill,.p6-btn,.round,.p6-nav__menu{user-select:none;-webkit-user-select:n
         <p class="caption">Percentuali da confermare. Ogni somma versata prima del rogito è garantita da fideiussione bancaria, e al rogito viene consegnata la polizza decennale postuma, come previsto per gli immobili da costruire (D.Lgs. 122/2005).</p>
         <a class="p6-link" href="#inquire">Richiedi il piano dettagliato<svg class="p6-arrow"><use href="#arrow"/></svg></a>
       </div>
+    </div>
     </div>
   </div>
   <div class="inner timeline" aria-labelledby="h-tl">
