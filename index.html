@@ -170,8 +170,8 @@ select.p6-field__input{appearance:none;background-image:linear-gradient(45deg,tr
 .hero-actions{display:flex;gap:var(--space-8);align-items:center;flex-wrap:wrap}
 .arch{position:relative;aspect-ratio:3/4;max-width:100%;border-radius:9999px 9999px var(--radius-sm) var(--radius-sm);overflow:hidden;background:var(--mare);border:1px solid var(--line-inverse)}
 .arch svg,.arch img{position:absolute;inset:0;width:100%;height:100%}
-.arch img{object-fit:cover;object-position:62% 50%}
-.arch .caption{text-shadow:0 1px 8px rgba(0,0,0,.5)}
+.arch img{object-fit:cover;object-position:50% 50%}
+.arch .caption{background:var(--scrim);padding:5px 12px;border-radius:var(--radius-pill);z-index:1}
 .arch .caption{position:absolute;left:var(--space-6);bottom:var(--space-6);color:var(--panna)}
 @media (max-width:900px){.hero{grid-template-columns:minmax(0,1fr);min-height:0;padding-top:140px}.arch{max-width:420px;width:100%}}
 
@@ -267,6 +267,9 @@ td .p6-link{padding:4px 0 8px}
 
 /* plan */
 .plan-note{margin-top:var(--space-10);display:grid;gap:var(--space-4)}
+.plan-pic{margin:var(--space-10) 0 0;aspect-ratio:4/3;border-radius:var(--radius-sm);overflow:hidden;background:var(--ardesia)}
+.plan-pic img{width:100%;height:100%;object-fit:cover;display:block}
+@media (max-width:900px){.plan-pic{aspect-ratio:16/10;margin-top:var(--space-8)}}
 .plan-note .caption{color:var(--panna);max-width:520px}
 
 /* form */
@@ -499,7 +502,7 @@ button,.pill,.p6-btn,.round,.p6-nav__menu{user-select:none;-webkit-user-select:n
       </div>
     </div>
     <figure class="arch">
-      <img src="img/pelio6-r5-angolo.webp" alt="Render di Pelio 6: l’angolo dell’edificio in pietra chiara con balconi fioriti e giardini al piano terra" width="1312" height="1199" fetchpriority="high">
+      <img src="img/pelio6-verticale.webp" alt="Render di Pelio 6 al tramonto: l’edificio in pietra chiara con balconi fioriti, tetto giardino e giardini al piano terra" width="1060" height="1484" fetchpriority="high">
       <figcaption class="caption">Render indicativo</figcaption>
     </figure>
   </div>
@@ -691,6 +694,7 @@ button,.pill,.p6-btn,.round,.p6-nav__menu{user-select:none;-webkit-user-select:n
     <div>
       <p class="eyebrow">Modalità di pagamento</p>
       <h2 id="h-plan" class="display-sm oro">Piano dei pagamenti</h2>
+      <figure class="plan-pic"><img src="img/pelio6-r4-sera.webp" alt="Render di Pelio 6 al tramonto visto dall’alto, con le finestre accese e le terrazze sul tetto" width="1536" height="1024" loading="lazy"></figure>
     </div>
     <div>
       <ol class="p6-plan">
@@ -745,7 +749,7 @@ button,.pill,.p6-btn,.round,.p6-nav__menu{user-select:none;-webkit-user-select:n
       <p class="lead form-done" id="done" hidden>Grazie. In questa anteprima non viene inviato nulla: il sito definitivo inoltrerà la richiesta all’ufficio vendite.</p>
     </form>
   </div>
-  <figure class="arch inq-arch"><img src="img/pelio6-r5-angolo.webp" alt="Render di Pelio 6: l’angolo dell’edificio in pietra chiara con balconi fioriti" width="1312" height="1199" loading="lazy"></figure>
+  <figure class="arch inq-arch"><img src="img/pelio6-verticale.webp" alt="Render di Pelio 6 al tramonto: l’edificio in pietra chiara con balconi fioriti, tetto giardino e giardini al piano terra" width="1060" height="1484" loading="lazy"></figure>
   </div>
 </section>
 </main>
@@ -995,7 +999,7 @@ g.addEventListener("mouseleave",()=>{delete g.dataset.h;paint()});
     document.documentElement.classList.add("motion");
     const vh=()=>innerHeight;
     // reveal on entry: only elements that start below the fold are hidden, so the first screen is always complete
-    const targets=[...document.querySelectorAll("main .eyebrow, main h2, main .headline, main .lead, main .body, main .p6-link, main .p6-btn, .stats .p6-stat, .p6-index>li, .p6-plan__row, .tl-step, .mat, .amen-pic, .amen-list li, .loc-panel, .stage-wrap, .res-list, form .p6-field, footer .top, footer .legal")].filter(t=>!t.closest("table"));
+    const targets=[...document.querySelectorAll("main .eyebrow, main h2, main .headline, main .lead, main .body, main .p6-link, main .p6-btn, .stats .p6-stat, .p6-index>li, .p6-plan__row, .tl-step, .mat, .amen-pic, .plan-pic, .amen-list li, .loc-panel, .stage-wrap, .res-list, form .p6-field, footer .top, footer .legal")].filter(t=>!t.closest("table"));
     const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.remove("pre");io.unobserve(e.target)}}),{rootMargin:"0px 0px -8% 0px"});
     const groupDelay=new Map();
     targets.forEach(t=>{
