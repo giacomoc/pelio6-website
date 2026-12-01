@@ -322,7 +322,7 @@ footer .legal{margin-top:var(--space-15);padding-top:var(--space-6);border-top:1
 .pb-text{position:absolute;left:var(--gl);right:var(--gr);bottom:var(--space-15);z-index:1}
 .pb-text .eyebrow{color:var(--lanterna)}
 .pb-title{color:var(--panna)}
-.pb-cap{position:absolute;right:var(--gr);top:var(--space-6);z-index:1;opacity:.85;text-shadow:0 1px 8px rgba(0,0,0,.5)}
+.pb-cap{position:absolute;right:var(--gr);top:var(--space-6);z-index:1;color:var(--panna);background:var(--scrim);padding:6px 12px;border-radius:var(--radius-pill)}
 @media (max-width:768px){.photo-band{height:70vh}.pb-text{bottom:var(--space-10)}}
 /* gallery slides with renders */
 .slide .pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease-palazzo)}
@@ -476,16 +476,6 @@ button,.pill,.p6-btn,.round,.p6-nav__menu{user-select:none;-webkit-user-select:n
 </section>
 
 
-<!-- RENDER BAND · full-bleed -->
-<section class="photo-band" aria-label="Pelio 6, i giardini privati del piano terra">
-  <img class="pb-img" src="img/pelio6-r6-giardini.webp" alt="Render di Pelio 6: giardini privati del piano terra con portafinestre, prato e fioriere in pietra" width="1600" height="800" loading="lazy">
-  <div class="pb-text">
-    <p class="eyebrow">Via Pelio, Genova</p>
-    <p class="display-sm pb-title">Luce, pietra<br>e giardini sospesi</p>
-  </div>
-  <span class="pb-cap caption">Render indicativo</span>
-</section>
-
 <!-- 3D EXPLORER · ardesia -->
 <section class="band b-ardesia on-dark" id="explorer" aria-labelledby="h-explorer">
   <div class="inner">
@@ -568,13 +558,14 @@ button,.pill,.p6-btn,.round,.p6-nav__menu{user-select:none;-webkit-user-select:n
   </div>
 </section>
 
-<!-- STATEMENT · mare -->
-<section class="band b-mare on-dark" aria-label="Le radici">
-  <div class="inner center">
-    <h2 class="display-xl oro">Le radici</h2>
-    <p class="lead" style="max-width:420px">Una casa radicata nei materiali più antichi della città, costruita per il modo in cui vivi oggi.</p>
-    <a class="p6-link" href="#residences">Esplora le residenze<svg class="p6-arrow"><use href="#arrow"/></svg></a>
+<!-- RENDER BAND · full-bleed -->
+<section class="photo-band" aria-label="Pelio 6, i giardini privati del piano terra">
+  <img class="pb-img" src="img/pelio6-r6-giardini.webp" alt="Render di Pelio 6: giardini privati del piano terra con portafinestre, prato e fioriere in pietra" width="1600" height="800" loading="lazy">
+  <div class="pb-text">
+    <p class="eyebrow">Via Pelio, Genova</p>
+    <p class="display-sm pb-title">Luce, pietra<br>e giardini sospesi</p>
   </div>
+  <span class="pb-cap caption">Render indicativo</span>
 </section>
 
 <!-- RESIDENCES · intonaco-deep -->
@@ -616,7 +607,6 @@ button,.pill,.p6-btn,.round,.p6-nav__menu{user-select:none;-webkit-user-select:n
   </div>
 </section>
 
-<!-- PAYMENT PLAN · persiana -->
 <!-- AMENITIES · intonaco -->
 <section class="band b-intonaco" id="services" aria-labelledby="h-serv">
   <div class="inner">
@@ -646,6 +636,7 @@ button,.pill,.p6-btn,.round,.p6-nav__menu{user-select:none;-webkit-user-select:n
   </div>
 </section>
 
+<!-- PAYMENT PLAN · persiana -->
 <section class="band b-persiana on-dark" id="plan" aria-labelledby="h-plan">
   <div class="inner split" style="align-items:start">
     <div>
@@ -950,7 +941,7 @@ g.addEventListener("mouseleave",()=>{delete g.dataset.h;paint()});
     // scroll-linked layers
     const drifts=[...document.querySelectorAll(".display-lg, .display-sm, .display-xl")].filter(e=>!e.closest(".hero"));
     drifts.forEach((d,i)=>{d.classList.add("drift");d.dataset.dir=(d.classList.contains("right")?-1:1)});
-    const heroPhoto=document.getElementById("heroPhoto"),heroArt=document.querySelector(".arch"),heroTxt=document.querySelector(".hero > div"),radici=document.querySelector(".display-xl");
+    const heroPhoto=document.getElementById("heroPhoto"),heroArt=document.querySelector(".arch"),heroTxt=document.querySelector(".hero > div");
     const track=document.getElementById("track"),explorer=document.getElementById("explorer"),prog=document.getElementById("progress");
     const slabGs=[...document.querySelectorAll("#massing .slab-g")];
     const prog01=el=>{const r=el.getBoundingClientRect();return Math.max(0,Math.min(1,(vh()-r.top)/(vh()+r.height)))};
@@ -962,7 +953,6 @@ g.addEventListener("mouseleave",()=>{delete g.dataset.h;paint()});
       if(y<vh()*1.2){heroPhoto.style.transform=`translateY(${y*0.3}px) scale(${1+y/vh()*0.06})`;heroArt.style.transform=`translateY(${y*-0.12}px)`;heroTxt.style.transform=`translateY(${y*0.18}px)`;heroTxt.style.opacity=String(Math.max(0,1-y/(vh()*0.9)))}
       const wide=innerWidth>900;
       drifts.forEach(d=>{const p=prog01(d.closest("section")||d);d.style.transform=wide?`translateX(${(0.5-p)*14*d.dataset.dir}vw)`:""});
-      if(radici){const p=prog01(radici.closest("section"));radici.style.letterSpacing=`${-0.04+p*0.1}em`}
       // exploded floors: the building opens up as you scroll through the explorer, then settles
       const pe=prog01(explorer.querySelector(".stage"));const open=Math.sin(Math.PI*Math.min(1,pe*1.25));
       slabGs.forEach((g,i)=>g.setAttribute("transform",`translate(0 ${-i*open*12})`));
