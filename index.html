@@ -271,6 +271,10 @@ td .p6-link{padding:4px 0 8px}
 
 /* form */
 .form-wrap{display:grid;gap:var(--space-15)}
+.inq-grid{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:var(--space-20);align-items:start}
+.inq-arch{position:sticky;top:120px;border:0;background:var(--intonaco-deep);margin:0}
+@media (max-width:900px){.inq-grid{grid-template-columns:minmax(0,1fr);gap:var(--space-10)}.inq-arch{position:relative;top:auto;order:-1;width:min(260px,70%);justify-self:start}}
+
 form{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--space-10) var(--space-8);max-width:900px}
 .full{grid-column:1/-1}
 .consent{grid-column:1/-1;display:flex;gap:var(--space-2);align-items:flex-start;color:var(--ink-muted)}
@@ -703,16 +707,16 @@ button,.pill,.p6-btn,.round,.p6-nav__menu{user-select:none;-webkit-user-select:n
     </div>
   </div>
   <div class="inner timeline" aria-labelledby="h-tl">
-    <div class="tl-head"><div><p class="flabel">Dal primo scavo alle chiavi</p><h3 id="h-tl" class="title">Avanzamento del cantiere</h3></div><p class="caption">Tappe e durate indicative dall’avvio dei lavori, da confermare con il cronoprogramma del cantiere.</p></div>
+    <div class="tl-head"><div><p class="flabel">Dal primo scavo alle chiavi</p><h3 id="h-tl" class="title">Avanzamento del cantiere</h3></div><p class="caption">24 mesi dall’avvio dei lavori alla consegna. Tappe intermedie indicative, da confermare con il cronoprogramma del cantiere.</p></div>
     <div class="tl-wrap">
       <div class="tl-bar" aria-hidden="true"><span class="tl-build"></span></div>
       <ol class="tl-steps">
         <li class="tl-step"><span class="tl-dot" aria-hidden="true"></span><span class="tl-when">Mese 0</span><span class="tl-what">Avvio cantiere</span><span class="tl-desc">Permesso di costruire, recinzione e allestimento del cantiere.</span></li>
-        <li class="tl-step"><span class="tl-dot" aria-hidden="true"></span><span class="tl-gap">+4 mesi</span><span class="tl-when">Mese 4</span><span class="tl-what">Scavi e fondazioni</span><span class="tl-desc">Opere di contenimento del terreno e fondazioni.</span></li>
-        <li class="tl-step"><span class="tl-dot" aria-hidden="true"></span><span class="tl-gap">+8 mesi</span><span class="tl-when">Mese 12</span><span class="tl-what">Struttura completata</span><span class="tl-desc">Telaio in cemento armato, solai e copertura.</span></li>
-        <li class="tl-step"><span class="tl-dot" aria-hidden="true"></span><span class="tl-gap">+6 mesi</span><span class="tl-when">Mese 18</span><span class="tl-what">Facciate e impianti</span><span class="tl-desc">Pietra in facciata, serramenti, impianti e ascensori.</span></li>
-        <li class="tl-step"><span class="tl-dot" aria-hidden="true"></span><span class="tl-gap">+6 mesi</span><span class="tl-when">Mese 24</span><span class="tl-what">Finiture e spazi comuni</span><span class="tl-desc">Interni delle residenze, hall, palestra e giardini.</span></li>
-        <li class="tl-step"><span class="tl-dot" aria-hidden="true"></span><span class="tl-gap">+3 mesi</span><span class="tl-when">Mese 27</span><span class="tl-what">Agibilità e consegna</span><span class="tl-desc">Collaudi, certificato di agibilità, rogito e chiavi.</span></li>
+        <li class="tl-step"><span class="tl-dot" aria-hidden="true"></span><span class="tl-gap">+3 mesi</span><span class="tl-when">Mese 3</span><span class="tl-what">Scavi e fondazioni</span><span class="tl-desc">Opere di contenimento del terreno e fondazioni.</span></li>
+        <li class="tl-step"><span class="tl-dot" aria-hidden="true"></span><span class="tl-gap">+7 mesi</span><span class="tl-when">Mese 10</span><span class="tl-what">Struttura completata</span><span class="tl-desc">Telaio in cemento armato, solai e copertura.</span></li>
+        <li class="tl-step"><span class="tl-dot" aria-hidden="true"></span><span class="tl-gap">+6 mesi</span><span class="tl-when">Mese 16</span><span class="tl-what">Facciate e impianti</span><span class="tl-desc">Pietra in facciata, serramenti, impianti e ascensori.</span></li>
+        <li class="tl-step"><span class="tl-dot" aria-hidden="true"></span><span class="tl-gap">+5 mesi</span><span class="tl-when">Mese 21</span><span class="tl-what">Finiture e spazi comuni</span><span class="tl-desc">Interni delle residenze, hall, palestra e giardini.</span></li>
+        <li class="tl-step"><span class="tl-dot" aria-hidden="true"></span><span class="tl-gap">+3 mesi</span><span class="tl-when">Mese 24</span><span class="tl-what">Agibilità e consegna</span><span class="tl-desc">Collaudi, certificato di agibilità, rogito e chiavi.</span></li>
       </ol>
     </div>
   </div>
@@ -720,7 +724,8 @@ button,.pill,.p6-btn,.round,.p6-nav__menu{user-select:none;-webkit-user-select:n
 
 <!-- INQUIRE · intonaco -->
 <section class="band b-intonaco" id="inquire" aria-labelledby="h-inq">
-  <div class="inner form-wrap">
+  <div class="inner inq-grid">
+  <div class="form-wrap">
     <div>
       <p class="eyebrow">Iniziamo</p>
       <h2 id="h-inq" class="headline">Entra nel mondo di <em class="accent">Pelio&nbsp;6</em></h2>
@@ -739,6 +744,8 @@ button,.pill,.p6-btn,.round,.p6-nav__menu{user-select:none;-webkit-user-select:n
       <div class="full"><button class="p6-btn p6-btn--rosso" type="submit"><span class="p6-roll"><span>Richiedi una visita</span><span aria-hidden="true">Richiedi una visita</span></span><svg class="p6-arrow"><use href="#arrow"/></svg></button></div>
       <p class="lead form-done" id="done" hidden>Grazie. In questa anteprima non viene inviato nulla: il sito definitivo inoltrerà la richiesta all’ufficio vendite.</p>
     </form>
+  </div>
+  <figure class="arch inq-arch"><img src="img/pelio6-r5-angolo.webp" alt="Render di Pelio 6: l’angolo dell’edificio in pietra chiara con balconi fioriti" width="1312" height="1199" loading="lazy"></figure>
   </div>
 </section>
 </main>
