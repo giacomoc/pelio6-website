@@ -322,6 +322,11 @@ footer .legal{margin-top:var(--space-15);padding-top:var(--space-6);border-top:1
 .pb-text{position:absolute;left:var(--gl);right:var(--gr);bottom:var(--space-15);z-index:1}
 .pb-text .eyebrow{color:var(--lanterna)}
 .pb-title{color:var(--panna)}
+.pb-hero .pb-img{object-position:50% 55%}
+.pb-hero{height:clamp(480px,92vh,960px)}
+.pb-hero::after{height:75%;background:linear-gradient(0deg,rgba(20,27,32,.9) 12%,rgba(20,27,32,.55) 45%,rgba(20,27,32,0))}
+.pb-hero::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(20,27,32,.45),rgba(20,27,32,0) 55%);pointer-events:none}
+.photo-band .pb-text .eyebrow{text-shadow:0 1px 10px rgba(0,0,0,.5)}
 .pb-cap{position:absolute;right:var(--gr);top:var(--space-6);z-index:1;color:var(--panna);background:var(--scrim);padding:6px 12px;border-radius:var(--radius-pill)}
 @media (max-width:768px){.photo-band{height:70vh}.pb-text{bottom:var(--space-10)}}
 /* gallery slides with renders */
@@ -364,6 +369,8 @@ button,.pill,.p6-btn,.round,.p6-nav__menu{user-select:none;-webkit-user-select:n
 @media (max-width:900px){.stage{order:-1}}
 @media (max-width:768px){
   .photo-band{height:70svh}
+  .pb-cap{top:auto;bottom:var(--space-4)}
+  .pb-text{bottom:var(--space-15)}
   .photo-band::after{height:75%;background:linear-gradient(0deg,rgba(20,27,32,.88) 30%,rgba(20,27,32,0))}
   .scroll-x{overflow:visible}
   table{min-width:0}
@@ -494,6 +501,16 @@ button,.pill,.p6-btn,.round,.p6-nav__menu{user-select:none;-webkit-user-select:n
   </div>
 </section>
 
+<!-- RENDER BAND · full-bleed, right after the hero -->
+<section class="photo-band pb-hero" aria-label="Pelio 6 al tramonto">
+  <img class="pb-img" src="img/pelio6-hero-tramonto.webp" alt="Render di Pelio 6 al tramonto: l’edificio in pietra chiara con balconi fioriti, tetto giardino e giardini al piano terra" width="1672" height="941" loading="lazy">
+  <div class="pb-text">
+    <p class="eyebrow">Via Pelio, Genova</p>
+    <p class="display-sm pb-title">Luce, pietra<br>e giardini sospesi</p>
+  </div>
+  <span class="pb-cap caption">Render indicativo</span>
+</section>
+
 <!-- STATEMENT · intonaco -->
 <section class="band b-intonaco statement" aria-label="Pelio 6">
   <div class="inner stack">
@@ -586,12 +603,12 @@ button,.pill,.p6-btn,.round,.p6-nav__menu{user-select:none;-webkit-user-select:n
   </div>
 </section>
 
-<!-- RENDER BAND · full-bleed -->
+<!-- GARDENS BAND · full-bleed -->
 <section class="photo-band" aria-label="Pelio 6, i giardini privati del piano terra">
   <img class="pb-img" src="img/pelio6-r6-giardini.webp" alt="Render di Pelio 6: giardini privati del piano terra con portafinestre, prato e fioriere in pietra" width="1600" height="800" loading="lazy">
   <div class="pb-text">
-    <p class="eyebrow">Via Pelio, Genova</p>
-    <p class="display-sm pb-title">Luce, pietra<br>e giardini sospesi</p>
+    <p class="eyebrow">Piano terra</p>
+    <p class="display-sm pb-title">Giardini<br>privati</p>
   </div>
   <span class="pb-cap caption">Render indicativo</span>
 </section>
@@ -998,7 +1015,7 @@ g.addEventListener("mouseleave",()=>{delete g.dataset.h;paint()});
       // exploded floors: the building opens up as you scroll through the explorer, then settles
       const pe=prog01(explorer.querySelector(".stage"));const open=Math.sin(Math.PI*Math.min(1,pe*1.25));
       slabGs.forEach((g,i)=>g.setAttribute("transform",`translate(0 ${-i*open*12})`));
-      const pb=document.querySelector(".pb-img");if(pb){const p=prog01(pb.parentElement);pb.style.transform=`translateY(${(p-0.5)*-10}%)`}
+      document.querySelectorAll(".pb-img").forEach(pb=>{const p=prog01(pb.parentElement);pb.style.transform=`translateY(${(p-0.5)*-10}%)`});
       if(track){const p=prog01(track);track.style.transform=wide?`translateX(${(0.5-p)*80}px)`:""}
     }
     addEventListener("scroll",()=>{if(!ticking){ticking=true;requestAnimationFrame(frame)}},{passive:true});
