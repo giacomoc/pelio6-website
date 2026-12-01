@@ -194,6 +194,24 @@ select.p6-field__input{appearance:none;background-image:linear-gradient(45deg,tr
 .stage-top{top:var(--space-8)} .stage-bottom{bottom:var(--space-8)}
 .ph{font:400 11px/1 var(--font-sans);letter-spacing:.2em;text-transform:uppercase;color:var(--lanterna);border:1px solid var(--oro);border-radius:var(--radius-pill);padding:9px 14px}
 .stage .caption{color:var(--panna);opacity:.8}
+.p6-canvas{position:absolute;inset:0;width:100%!important;height:100%!important;display:block;cursor:grab}
+.p6-canvas:active{cursor:grabbing}
+.stage-top,.stage-bottom{z-index:1;pointer-events:none;padding-right:var(--space-8)}
+.stage-top>*,.stage-bottom>*{pointer-events:auto}
+.stage-bottom{flex-direction:column;align-items:flex-start}
+.floors3d .pill{min-width:44px;padding:9px 12px;background:rgba(27,35,42,.55)}
+.floors3d .pill[aria-pressed="true"]{background:var(--oro)}
+.reset3d{display:none;background:rgba(27,35,42,.55);gap:8px;align-items:center}
+.reset3d svg{width:18px;height:18px;flex:none}
+.has-3d .stage-bottom{left:0;right:0;bottom:0;padding:var(--space-15) var(--space-8) var(--space-6);background:linear-gradient(0deg,rgba(27,35,42,.92) 35%,rgba(27,35,42,0))}
+.has-3d .stage .caption{opacity:1}
+@media (max-width:600px){.reset3d .lbl{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}.reset3d{padding:0;width:44px;justify-content:center}.stage-top{flex-wrap:nowrap;align-items:flex-start}.stage-top .ph{font-size:10px;letter-spacing:.14em;padding:8px 12px;line-height:1.4}.has-3d .stage-bottom{padding:var(--space-10) var(--gr) var(--space-4) var(--gl)}}
+.has-3d .reset3d{display:inline-flex}
+.hint3d{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);color:var(--lanterna);opacity:0;pointer-events:none;z-index:1;transition:opacity .6s}
+.hint3d.on{opacity:.8;animation:hint3d 2.4s var(--ease-palazzo) 3}
+@keyframes hint3d{0%,100%{transform:translate(-62%,-50%)}50%{transform:translate(-38%,-50%)}}
+.stage{min-height:640px}
+@media (max-width:900px){.stage{min-height:0;height:min(78svh,620px)}.stage-top,.stage-bottom{padding-right:0}}
 .slab-g{cursor:pointer;outline:none}
 .slab-g:focus-visible .lid{stroke:var(--lanterna);stroke-width:2}
 @media (max-width:900px){.stage-wrap{grid-template-columns:minmax(0,1fr)}.filters{border-right:0;border-bottom:1px solid var(--line-inverse);padding-right:0}.stage{min-height:460px}.stage-top,.stage-bottom{left:0}.explorer-head{grid-template-columns:minmax(0,1fr)}}
@@ -491,9 +509,10 @@ button,.pill,.p6-btn,.round,.p6-nav__menu{user-select:none;-webkit-user-select:n
         </div>
       </div>
       <div class="stage">
-        <div class="stage-top"><span class="ph">Modello 3D interattivo in sviluppo</span></div>
+        <div class="stage-top"><span class="ph" aria-live="polite">Modello 3D</span><button type="button" class="pill reset3d" id="view3dReset" aria-label="Vista iniziale"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8a5 5 0 1 0 1.6-3.7M3 2.5v3h3" fill="none" stroke="currentColor" stroke-width="1.2"/></svg><span class="lbl">Vista iniziale</span></button></div>
+        <span class="hint3d" id="hint3d" aria-hidden="true"><svg viewBox="0 0 64 24" width="64" height="24"><path d="M6 12h52M6 12l6-5M6 12l6 5M58 12l-6-5M58 12l-6 5" fill="none" stroke="currentColor" stroke-width="1"/></svg></span>
         <svg id="massing" viewBox="0 0 560 520" role="group" aria-label="Edificio semplificato. Seleziona un piano per filtrare le residenze."></svg>
-        <div class="stage-bottom"><span class="caption" id="floorTag">Tutti i piani · seleziona un piano</span><span class="caption">Volumetria di esempio, non il progetto definitivo</span></div>
+        <div class="stage-bottom"><div class="pills floors3d" role="group" aria-label="Scegli un piano"><button type="button" class="pill" data-floor3d="0" aria-pressed="false" aria-label="Piano terra">PT</button><button type="button" class="pill" data-floor3d="1" aria-pressed="false" aria-label="Piano 1">1</button><button type="button" class="pill" data-floor3d="2" aria-pressed="false" aria-label="Piano 2">2</button><button type="button" class="pill" data-floor3d="3" aria-pressed="false" aria-label="Piano 3">3</button><button type="button" class="pill" data-floor3d="4" aria-pressed="false" aria-label="Piano 4">4</button></div><span class="caption" id="floorTag" aria-live="polite">Tutti i piani · seleziona un piano</span><span class="caption">Modello indicativo, non il progetto esecutivo</span></div>
       </div>
     </div>
 
@@ -660,10 +679,10 @@ button,.pill,.p6-btn,.round,.p6-nav__menu{user-select:none;-webkit-user-select:n
   document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!menu.hidden){setMenu(false);mb.focus()}});
 
   /* example residences */
-  const FLOORS=6,units=[];const views=["Mare","Città","Colline","Mare"],st=["Disponibile","Disponibile","Prenotata","Disponibile","Venduta","Disponibile"];
-  for(let f=1;f<=FLOORS;f++){const n=f===FLOORS?2:4;for(let i=1;i<=n;i++){
-    const rooms=f===FLOORS?4:[2,3,3,4][i-1];
-    units.push({id:`${f}.${String(i).padStart(2,"0")}`,floor:f,rooms,int:{2:"00",3:"00",4:"00"}[rooms],out:"00",view:f===FLOORS?"Mare":views[i-1],status:st[(f+i)%st.length],pent:f===FLOORS});
+  const FLOORS=5,units=[];const fName=f=>f===0?"Piano terra":`Piano ${f}`;const views=["Mare","Città","Colline","Mare"],st=["Disponibile","Disponibile","Prenotata","Disponibile","Venduta","Disponibile"];
+  for(let f=0;f<FLOORS;f++){const top=f===FLOORS-1,n=top?2:4;for(let i=1;i<=n;i++){
+    const rooms=top?4:[2,3,3,4][i-1];
+    units.push({id:`${f}.${String(i).padStart(2,"0")}`,floor:f,rooms,int:{2:"00",3:"00",4:"00"}[rooms],out:"00",view:top?"Mare":views[i-1],status:st[(f+i)%st.length],pent:top});
   }}
   const S={rooms:"all",view:"all",status:"all",floor:null};
   const match=u=>(S.rooms==="all"||(S.rooms==="4"?u.rooms>=4:u.rooms==+S.rooms))&&(S.view==="all"||u.view===S.view)&&(S.status==="all"||u.status===S.status);
@@ -680,7 +699,7 @@ button,.pill,.p6-btn,.round,.p6-nav__menu{user-select:none;-webkit-user-select:n
     for(const u of (short?list.slice(0,8):list)){
       const tr=document.createElement("tr");if(S.floor===u.floor)tr.className="is-active";
       const sc=u.status==="Prenotata"?"status-reserved":u.status==="Venduta"?"status-sold":"";
-      tr.innerHTML=`<td class="res">${u.id}</td><td data-label="Piano">${u.floor}</td><td data-label="Locali">${u.rooms}${u.pent?" · attico":""}</td><td data-label="Interni m²">${u.int}</td><td data-label="Terrazzo m²">${u.out}</td><td data-label="Vista">${u.view}</td><td data-label="Prezzo">Su richiesta</td><td data-label="Stato" class="${sc}">${u.status}</td><td class="act">${u.status==="Venduta"?"":'<a class="p6-link" href="#inquire">Planimetria<svg class="p6-arrow"><use href="#arrow"/></svg></a>'}</td>`;
+      tr.innerHTML=`<td class="res">${u.id}</td><td data-label="Piano">${u.floor===0?"Terra":u.floor}</td><td data-label="Locali">${u.rooms}${u.pent?" · attico":""}</td><td data-label="Interni m²">${u.int}</td><td data-label="Terrazzo m²">${u.out}</td><td data-label="Vista">${u.view}</td><td data-label="Prezzo">Su richiesta</td><td data-label="Stato" class="${sc}">${u.status}</td><td class="act">${u.status==="Venduta"?"":'<a class="p6-link" href="#inquire">Planimetria<svg class="p6-arrow"><use href="#arrow"/></svg></a>'}</td>`;
       rows.appendChild(tr);
     }
     paint();
@@ -697,18 +716,28 @@ button,.pill,.p6-btn,.round,.p6-nav__menu{user-select:none;-webkit-user-select:n
   const slabs=[];
   for(let f=0;f<FLOORS;f++){
     const z=f*H,w=f===FLOORS-1?W*.65:W;
-    const g=el("g",{class:"slab-g",tabindex:"0",role:"button","aria-label":`Piano ${f+1}`},m);
+    const g=el("g",{class:"slab-g",tabindex:"0",role:"button","aria-label":fName(f)},m);
     const L=el("polygon",{points:pts([iso(0,D,z),iso(w,D,z),iso(w,D,z+H-5),iso(0,D,z+H-5)]),stroke:C.oro,"stroke-width":1},g);
     const R=el("polygon",{points:pts([iso(w,0,z),iso(w,D,z),iso(w,D,z+H-5),iso(w,0,z+H-5)]),stroke:C.oro,"stroke-width":1},g);
     const T=el("polygon",{class:"lid",points:pts([iso(0,0,z+H-5),iso(w,0,z+H-5),iso(w,D,z+H-5),iso(0,D,z+H-5)]),stroke:C.oro,"stroke-width":1},g);
     for(let i=1;i<7;i++){const a=iso(w*i/7,D,z+12),b=iso(w*i/7,D,z+H-15);el("line",{x1:a[0],y1:a[1],x2:b[0],y2:b[1],stroke:C.oro,"stroke-width":.6,opacity:.6},g)}
     for(let i=1;i<4;i++){const a=iso(w,D*i/4,z+12),b=iso(w,D*i/4,z+H-15);el("line",{x1:a[0],y1:a[1],x2:b[0],y2:b[1],stroke:C.oro,"stroke-width":.6,opacity:.6},g)}
-    const lp=iso(0,D,z+H/2),t=el("text",{x:lp[0]-16,y:lp[1]+4,"text-anchor":"end","font-family":"Work Sans, sans-serif","font-size":11,"letter-spacing":"1.6",fill:C.oro},g);t.textContent=String(f+1).padStart(2,"0");
-    slabs.push({f:f+1,g,L,R,T});
-    const pick=()=>{S.floor=S.floor===f+1?null:f+1;document.getElementById("floorTag").textContent=S.floor?`Piano ${String(S.floor).padStart(2,"0")} · seleziona di nuovo per tornare a tutti`:"Tutti i piani · seleziona un piano";render()};
+    const lp=iso(0,D,z+H/2),t=el("text",{x:lp[0]-16,y:lp[1]+4,"text-anchor":"end","font-family":"Work Sans, sans-serif","font-size":11,"letter-spacing":"1.6",fill:C.oro},g);t.textContent=f===0?"PT":String(f).padStart(2,"0");
+    slabs.push({f,g,L,R,T});
+    const pick=()=>pickFloor(f);
     g.addEventListener("click",pick);g.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();pick()}});
-    g.addEventListener("mouseenter",()=>{g.dataset.h="1";paint()});g.addEventListener("mouseleave",()=>{delete g.dataset.h;paint()});
+    g.addEventListener("mouseenter",()=>{g.dataset.h="1";paint()});//svg fallback hover
+g.addEventListener("mouseleave",()=>{delete g.dataset.h;paint()});
   }
+  function pickFloor(f){S.floor=S.floor===f?null:f;S.all=false;document.getElementById("floorTag").textContent=S.floor!=null?`${fName(S.floor)} · ${units.filter(u=>u.floor===S.floor&&match(u)).length} residenze · tocca di nuovo per vederle tutte`:"Tutti i piani · seleziona un piano";render()}
+  document.querySelectorAll("[data-floor3d]").forEach(b=>b.addEventListener("click",()=>pickFloor(+b.dataset.floor3d)));
+  // bridge for the 3D viewer (js/pelio3d.js), loaded only when the explorer comes near the screen
+  window.P6={pick:pickFloor,hover:()=>{},ready:()=>paint()};
+  (()=>{const ex=document.getElementById("explorer");let asked=false;const go=()=>{if(asked)return;asked=true;
+    let ok=false;try{const c=document.createElement("canvas");ok=!!(c.getContext("webgl2")||c.getContext("webgl"))}catch(e){}
+    if(!ok)return;const s=document.createElement("script");s.type="module";s.src="js/pelio3d.js";
+    s.onerror=()=>{const p=document.querySelector(".stage .ph");if(p)p.textContent="Modello 3D non disponibile"};document.head.appendChild(s)};
+    if("IntersectionObserver" in window){const o=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){o.disconnect();go()}},{rootMargin:"800px 0px"});o.observe(ex)}else go()})();
   const sun=document.getElementById("sun"),so=document.getElementById("sunOut");
   function paint(){
     const k=(+sun.value-7)/13;
@@ -719,8 +748,10 @@ button,.pill,.p6-btn,.round,.p6-nav__menu{user-select:none;-webkit-user-select:n
       s.L.setAttribute("fill-opacity",String(base*(act?1:.6+.6*(1-k))));
       s.R.setAttribute("fill-opacity",String(base*(act?.8:.6+.6*k)));
       s.T.setAttribute("fill-opacity",String(base*(act?1:1.2)));
-      s.g.style.opacity=S.floor&&S.floor!==s.f?".45":"1";
+      s.g.style.opacity=S.floor!=null&&S.floor!==s.f?".45":"1";
     }
+    document.querySelectorAll("[data-floor3d]").forEach(b=>b.setAttribute("aria-pressed",String(+b.dataset.floor3d===S.floor)));
+    if(window.P6_3D)window.P6_3D.update({floor:S.floor,avail:[...new Set(units.filter(match).map(u=>u.floor))],sun:k});
   }
   sun.addEventListener("input",()=>{so.textContent=`${String(sun.value).padStart(2,"0")}:00`;paint()});
   render();
