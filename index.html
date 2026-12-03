@@ -202,6 +202,20 @@ select.p6-field__input{appearance:none;background-image:linear-gradient(45deg,tr
 .filters{padding:var(--space-8) var(--space-8) var(--space-8) 0;border-right:1px solid var(--line-inverse);display:flex;flex-direction:column;gap:var(--space-8)}
 .filters fieldset{border:0;margin:0;padding:0;display:flex;flex-direction:column;gap:var(--space-4)}
 .filters legend,.flabel{font:400 11px/1.4 var(--font-sans);letter-spacing:.2em;text-transform:uppercase;color:var(--oro);padding:0;margin-bottom:var(--space-4)}
+.filters{justify-content:space-between}
+.avail-sw{display:flex;align-items:center;gap:var(--space-4)}
+.avail-sw__opt{font:400 12px/1 var(--font-sans);letter-spacing:.18em;text-transform:uppercase;color:var(--panna);opacity:.5;cursor:pointer;transition:opacity .4s var(--ease-palazzo);user-select:none;-webkit-user-select:none}
+.avail-sw__opt.is-on{opacity:1}
+.avail-sw__track{position:relative;flex:none;width:52px;height:28px;border-radius:var(--radius-pill);border:1px solid var(--oro);background:transparent;padding:0;cursor:pointer;transition:background-color .5s var(--ease-palazzo)}
+.avail-sw__knob{position:absolute;top:4px;left:4px;width:18px;height:18px;border-radius:50%;background:var(--oro);transition:transform .5s var(--ease-palazzo),background-color .5s var(--ease-palazzo)}
+.avail-sw__track[aria-checked="true"]{background:var(--oro)}
+.avail-sw__track[aria-checked="true"] .avail-sw__knob{transform:translateX(24px);background:var(--ardesia)}
+.avail-sw__track:focus-visible{outline:2px solid var(--lanterna);outline-offset:3px}
+@media (pointer:coarse){.avail-sw__track{width:60px;height:32px}.avail-sw__knob{width:22px;height:22px}.avail-sw__track[aria-checked="true"] .avail-sw__knob{transform:translateX(28px)}.avail-sw__opt{padding:14px 0}}
+.f-count{display:flex;align-items:baseline;gap:var(--space-4);padding-top:var(--space-6);border-top:1px solid var(--line-inverse)}
+.f-count__n{font:300 64px/1 var(--font-serif);color:var(--oro);font-variant-numeric:lining-nums}
+.f-count__l{font:400 11px/1.5 var(--font-sans);letter-spacing:.2em;text-transform:uppercase;color:var(--panna);opacity:.8;max-width:14ch}
+@media (prefers-reduced-motion:reduce){.avail-sw__knob,.avail-sw__track{transition:none}}
 .sun input{width:100%;accent-color:var(--oro)}
 .sun output{font:400 11px/1 var(--font-sans);letter-spacing:.16em;color:var(--panna);display:block;margin-top:var(--space-2)}
 .stage{position:relative;min-height:600px;display:grid;place-items:center;overflow:hidden}
@@ -577,15 +591,17 @@ button,.pill,.p6-btn,.round,.p6-nav__menu{user-select:none;-webkit-user-select:n
             <button class="pill" type="button" data-v="Colline" aria-pressed="false">Colline</button>
           </div></fieldset>
         <fieldset><legend>Disponibilità</legend>
-          <div class="pills" data-filter="status">
-            <button class="pill" type="button" data-v="all" aria-pressed="true">Tutti</button>
-            <button class="pill" type="button" data-v="Disponibile" aria-pressed="false">Disponibili</button>
+          <div class="avail-sw">
+            <span class="avail-sw__opt is-on" data-set="false">Tutte</span>
+            <button type="button" class="avail-sw__track" id="availSw" role="switch" aria-checked="false" aria-label="Solo residenze disponibili"><span class="avail-sw__knob"></span></button>
+            <span class="avail-sw__opt" data-set="true">Solo disponibili</span>
           </div></fieldset>
         <div class="sun">
           <label class="flabel" for="sun" style="display:block">Luce · ora del giorno</label>
           <input id="sun" type="range" min="7" max="20" step="1" value="13">
           <output id="sunOut" for="sun">13:00</output>
         </div>
+        <div class="f-count" aria-live="polite"><span class="f-count__n" id="fCount">18</span><span class="f-count__l" id="fCountL">residenze corrispondono ai filtri</span></div>
       </div>
       <div class="stage">
         <div class="stage-top"><span class="ph" aria-live="polite">Modello 3D</span><button type="button" class="pill reset3d" id="view3dReset" aria-label="Vista iniziale"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8a5 5 0 1 0 1.6-3.7M3 2.5v3h3" fill="none" stroke="currentColor" stroke-width="1.2"/></svg><span class="lbl">Vista iniziale</span></button></div>
@@ -831,8 +847,13 @@ button,.pill,.p6-btn,.round,.p6-nav__menu{user-select:none;-webkit-user-select:n
       tr.innerHTML=`<td class="res">${u.id}</td><td data-label="Piano">${u.floor===0?"Terra":u.floor}</td><td data-label="Locali">${u.rooms}${u.pent?" · attico":""}</td><td data-label="Interni m²">${u.int}</td><td data-label="Terrazzo m²">${u.out}</td><td data-label="Vista">${u.view}</td><td data-label="Prezzo">Su richiesta</td><td data-label="Stato" class="${sc}">${u.status}</td><td class="act">${u.status==="Venduta"?"":'<a class="p6-link" href="#inquire">Planimetria<svg class="p6-arrow"><use href="#arrow"/></svg></a>'}</td>`;
       rows.appendChild(tr);
     }
+    document.getElementById("fCount").textContent=list.length;document.getElementById("fCountL").textContent=list.length===1?"residenza corrisponde ai filtri":"residenze corrispondono ai filtri";
     paint();
   }
+  const aSw=document.getElementById("availSw"),aOpts=document.querySelectorAll(".avail-sw__opt");
+  const setAvail=on=>{aSw.setAttribute("aria-checked",String(on));aOpts.forEach(o=>o.classList.toggle("is-on",o.dataset.set===String(on)));S.status=on?"Disponibile":"all";render()};
+  aSw.addEventListener("click",()=>setAvail(aSw.getAttribute("aria-checked")!=="true"));
+  aOpts.forEach(o=>o.addEventListener("click",()=>setAvail(o.dataset.set==="true")));
   document.querySelectorAll("[data-filter]").forEach(g=>g.addEventListener("click",e=>{
     const b=e.target.closest(".pill");if(!b)return;
     g.querySelectorAll(".pill").forEach(p=>p.setAttribute("aria-pressed",String(p===b)));S[g.dataset.filter]=b.dataset.v;render();
@@ -1116,7 +1137,7 @@ g.addEventListener("mouseleave",()=>{delete g.dataset.h;paint()});
 "Render della hall di Pelio 6: bancone della reception in travertino, poltrone e un ulivo accanto alla vetrata":"Render of the Pelio 6 lobby: travertine reception desk, armchairs and an olive tree by the glazing","Render della palestra di Pelio 6: attrezzi cardio e funzionali, pavimento tecnico e vetrate sul giardino":"Render of the Pelio 6 gym: cardio and functional equipment, sports flooring and glazing onto the garden","Render di Pelio 6 al tramonto visto dall’alto, con le finestre accese e le terrazze sul tetto":"Render of Pelio 6 at sunset seen from above, with lit windows and roof terraces",
 "La spiaggia alla foce del torrente, con stabilimenti e passeggiata a mare.":"The beach at the mouth of the stream, with beach clubs and a seafront promenade.","Il borgo marinaro dei pescatori, in fondo a Corso Italia.":"The old fishing village at the end of Corso Italia.","Due chilometri di passeggiata sugli scogli, tra i parchi e il mare.":"Two kilometres of clifftop promenade between the parks and the sea.","Stazione principale del Levante, con Frecce e Intercity.":"Genoa’s main eastern station, with Frecce high-speed and Intercity trains.","Il cuore della città, con il Teatro Carlo Felice e Palazzo Ducale.":"The heart of the city, with the Carlo Felice theatre and Palazzo Ducale.","Il porto storico, l’Acquario e la passeggiata sul mare.":"The historic harbour, the Aquarium and the waterfront promenade.","Aeroporto Cristoforo Colombo di Genova.":"Genoa Cristoforo Colombo Airport.",
 "tocca di nuovo per vederle tutte":"tap again to see them all","Caricamento modello 3D…":"Loading 3D model…","Trascina per ruotare · rotella per lo zoom · clicca un piano":"Drag to rotate · scroll to zoom · click a floor","Trascina per ruotare · tocca un piano":"Drag to rotate · tap a floor","Modello 3D non disponibile su questo dispositivo":"3D model not available on this device","Modello 3D non disponibile":"3D model not available",
-"Lingua":"Language"
+"Lingua":"Language","Tutte":"All","Solo disponibili":"Available only","Solo residenze disponibili":"Available residences only","residenze corrispondono ai filtri":"residences match your filters","residenza corrisponde ai filtri":"residence matches your filters","Nessuna residenza corrisponde ai filtri.":"No residence matches your filters."
   };
   const P=[
     [/^([\d,]+) (m|km|M|KM)$/,(m,n,u)=>n.replace(",",".")+" "+u],
