@@ -108,6 +108,17 @@ section{scroll-margin-top:100px}
 .p6-nav__bars{width:20px;height:7px;border-top:1px solid currentColor;border-bottom:1px solid currentColor}
 .p6-nav__mark{display:inline-flex;color:var(--oro)}
 .p6-nav__end{justify-self:end}
+.p6-nav__end{display:flex;align-items:center;gap:10px}
+.lang-sw{display:inline-flex;align-items:center;gap:2px;padding:3px;border:1px solid var(--line-inverse);border-radius:var(--radius-pill)}
+.lang-sw button{font:400 11px/1 var(--font-sans);letter-spacing:.16em;color:var(--panna);background:none;border:0;border-radius:var(--radius-pill);padding:9px 9px 9px 11px;cursor:pointer;opacity:.7;transition:background-color .4s var(--ease-palazzo),color .4s var(--ease-palazzo),opacity .4s}
+.lang-sw button[aria-pressed="true"]{background:var(--panna);color:var(--ardesia);opacity:1;cursor:default}
+.lang-sw button:focus-visible{outline:2px solid var(--lanterna);outline-offset:2px}
+@media (hover:hover) and (pointer:fine){.lang-sw button[aria-pressed="false"]:hover{opacity:1}}
+.lang-sw--menu{grid-column:1/-1;justify-self:start;margin-bottom:var(--space-4)}
+.lang-sw--menu button{font-size:12px;padding:13px 16px 13px 18px}
+@media (max-width:480px){.p6-nav .lang-sw{display:none}.menu{align-content:start}.lang-sw--menu{margin-bottom:calc(var(--space-6) - var(--space-10))}}
+@media (min-width:481px){.lang-sw--menu{display:none}}
+@media (pointer:coarse){.lang-sw button{min-height:44px;min-width:44px}}
 .p6-nav .p6-btn{padding:11px 22px}
 .p6-nav :focus-visible{outline-color:var(--lanterna)}
 @media (max-width:480px){.p6-nav{padding-left:18px}.p6-nav .p6-btn{padding:10px 16px}.p6-nav__menu .lbl{display:none}}
@@ -473,11 +484,12 @@ button,.pill,.p6-btn,.round,.p6-nav__menu{user-select:none;-webkit-user-select:n
   <nav class="p6-nav" aria-label="Principale">
     <button type="button" class="p6-nav__menu" id="menuBtn" aria-expanded="false" aria-controls="menu"><span class="p6-nav__bars" aria-hidden="true"></span><span class="lbl" id="menuLbl">Menu</span></button>
     <a class="p6-nav__mark" href="#top" aria-label="Pelio 6, home page"><svg class="logo" height="15" width="104" role="img" aria-label="Pelio 6"><use href="#wordmark"/></svg></a>
-    <div class="p6-nav__end"><a class="p6-btn p6-btn--outline p6-dark" href="#inquire"><span class="p6-roll"><span>Contatti</span><span aria-hidden="true">Contatti</span></span></a></div>
+    <div class="p6-nav__end"><div class="lang-sw" role="group" aria-label="Lingua"><button type="button" data-lang="it" lang="it" aria-pressed="true">IT</button><button type="button" data-lang="en" lang="en" aria-pressed="false">EN</button></div><a class="p6-btn p6-btn--outline p6-dark" href="#inquire"><span class="p6-roll"><span>Contatti</span><span aria-hidden="true">Contatti</span></span></a></div>
   </nav>
 </div>
 
 <div class="menu on-dark" id="menu" hidden>
+  <div class="lang-sw lang-sw--menu" role="group" aria-label="Lingua"><button type="button" data-lang="it" lang="it" aria-pressed="true">IT</button><button type="button" data-lang="en" lang="en" aria-pressed="false">EN</button></div>
   <ul>
     <li><a href="#top"><span class="numeral">01</span>Home</a></li>
     <li><a href="#explorer"><span class="numeral">02</span>Esperienza 3D</a></li>
@@ -1060,6 +1072,105 @@ g.addEventListener("mouseleave",()=>{delete g.dataset.h;paint()});
     if(!document.getElementById("fConsent").checked){done.hidden=false;done.textContent="Accetta l’informativa privacy per poter essere ricontattato.";return}
     done.hidden=false;done.textContent="Grazie. In questa anteprima non viene inviato nulla: il sito definitivo inoltrerà la richiesta all’ufficio vendite.";
   });
+})();
+</script>
+<script>
+(function(){
+  /* IT → EN dictionary. Keys are the Italian text with whitespace collapsed. Italian is always the landing language. */
+  const D={
+"Menu":"Menu","Chiudi":"Close","Contatti":"Contact","Home":"Home","Esperienza 3D":"3D experience","Posizione":"Location","Residenze":"Residences","Galleria":"Gallery","Servizi":"Services","Piano dei pagamenti":"Payment plan",
+"Via Pelio, Genova":"Via Pelio, Genoa","Indirizzo e telefono dell’ufficio vendite in via di definizione.":"Sales office address and phone number to be announced.","Foto © merlofotografia.com":"Photo © merlofotografia.com",
+"Residenze private · Via Pelio, Genova":"Private residences · Via Pelio, Genoa","Un nuovo capitolo a Genova":"A new chapter in Genoa","Pelio 6, residenze private tra le colline e il mare.":"Pelio 6, private residences between the hills and the sea.",
+"Esplora in 3D":"Explore in 3D","Scopri le residenze":"Discover the residences","Render indicativo":"Indicative render","Luce, pietra":"Light, stone","e giardini sospesi":"and hanging gardens","Pelio 6":"Pelio 6",
+"Ogni residenza nasce dalla luce, dall’ardesia e dalla pietra di Genova, ed è pensata per crescere":"Every residence is shaped by the light, slate and stone of Genoa, and designed to grow","insieme a te":"with you",
+"Scegli la tua residenza":"Choose your residence","Ruota l’edificio, scegli un piano e scopri dove si affaccia ogni residenza e come cambia la luce durante il giorno.":"Rotate the building, choose a floor and see where each residence faces and how the light changes through the day.",
+"Locali":"Rooms","Tutti":"All","Vista":"View","Mare":"Sea","Città":"City","Colline":"Hills","Disponibilità":"Availability","Disponibili":"Available","Luce · ora del giorno":"Light · time of day","Modello 3D":"3D model","Vista iniziale":"Reset view","PT":"GF",
+"Tutti i piani · seleziona un piano":"All floors · select a floor","Modello indicativo, non il progetto esecutivo":"Indicative model, not the final construction design","Elenco di esempio. La disponibilità reale arriverà dal sistema vendite.":"Sample list. Live availability will come from the sales system.",
+"Residenza":"Residence","Piano":"Floor","Interni m²":"Interior m²","Terrazzo m²":"Terrace m²","Prezzo":"Price","Stato":"Status","Terra":"Ground","Su richiesta":"On request","Disponibile":"Available","Planimetria":"Floor plan","Prenotata":"Reserved","Venduta":"Sold","attico":"penthouse",
+"Nei dintorni":"Nearby","Stazione di Sturla":"Sturla station","Spiaggia di Sturla":"Sturla beach","Boccadasse":"Boccadasse","Passeggiata di Nervi":"Nervi seafront promenade","Stazione Brignole":"Brignole station","Piazza De Ferrari":"Piazza De Ferrari","Porto Antico":"Old Port","Aeroporto":"Airport",
+"Treni regionali verso Brignole, Nervi e la Riviera di Levante.":"Regional trains to Brignole, Nervi and the Riviera di Levante.","Distanze in linea d’aria da Via Pelio, Sturla; tempi stimati su percorso stradale.":"Straight-line distances from Via Pelio, Sturla; times estimated along the street route.",
+"Quartiere":"Neighbourhood","Piano terra":"Ground floor","Giardini":"Private","privati":"gardens","Planimetrie in arrivo":"Floor plans coming soon","Bilocale":"One-bedroom","Trilocale":"Two-bedroom","Quadrilocale":"Three-bedroom","Attico":"Penthouse","pianta schematica":"schematic plan",
+"Soggiorno con cucina, una camera, un bagno e un balcone. Superficie da confermare.":"Living room with kitchen, one bedroom, one bathroom and a balcony. Floor area to be confirmed.",
+"Due camere, due bagni e una loggia rivolta alla luce. Superficie da confermare.":"Two bedrooms, two bathrooms and a loggia facing the light. Floor area to be confirmed.",
+"Tre camere, doppia esposizione e un ampio terrazzo. Superficie da confermare.":"Three bedrooms, dual aspect and a generous terrace. Floor area to be confirmed.",
+"L’ultimo piano, con terrazza in copertura rivolta al mare dove il progetto lo consente. Superficie da confermare.":"The top floor, with a rooftop terrace facing the sea where the design allows. Floor area to be confirmed.",
+"Piani":"Floors","A":"A","Classe energetica obiettivo":"Target energy class","I valori indicati come 00 sono da confermare.":"Values shown as 00 are to be confirmed.","Scegli una residenza":"Choose a residence",
+"Render":"Renders","Dall’alto":"From above","Cinque piani in pietra chiara e il tetto giardino":"Five storeys in pale stone and the roof garden","Al tramonto":"At sunset","Le finestre accese e le terrazze sul tetto":"Lit windows and the roof terraces","Il tetto":"The roof","Pergolati, piante e pannelli solari in copertura":"Pergolas, planting and solar panels on the roof","Nel quartiere":"In the neighbourhood","Tra i palazzi colorati di Sturla":"Among the colourful buildings of Sturla","I giardini":"The gardens","Spazi verdi privati per le residenze al piano terra":"Private green spaces for the ground-floor residences",
+"Per i residenti":"For residents","Pelio 6 non finisce sulla porta di casa. Una hall con reception accoglie te e i tuoi ospiti, e una palestra privata è riservata ai proprietari delle residenze.":"Pelio 6 does not end at your front door. A lobby with a reception welcomes you and your guests, and a private gym is reserved for the owners of the residences.",
+"La hall e la reception":"The lobby and reception","Travertino, legno e luce naturale. All’ingresso una reception accoglie residenti e ospiti e ti fa sentire a casa già dal portone.":"Travertine, wood and natural light. At the entrance a reception welcomes residents and guests, so you feel at home from the front door.",
+"Reception all’ingresso":"Reception at the entrance","Salotto d’attesa per gli ospiti":"Waiting lounge for guests","Casellari postali":"Mailboxes","Ascensori dalla hall":"Lifts from the lobby","Fitness center privato":"Private fitness centre","Una palestra riservata ai proprietari, affacciata sul verde. Allenati senza uscire di casa.":"A gym reserved for owners, overlooking the greenery. Train without leaving home.",
+"Riservata ai proprietari":"Reserved for owners","Cardio, pesi liberi e stazione funzionale":"Cardio, free weights and a functional station","Vetrate con luce naturale sul giardino":"Glazing with natural light onto the garden","Spazio per il corpo libero":"Space for bodyweight training","Prenota una visita":"Book a visit",
+"Modalità di pagamento":"Payment terms","Prenotazione":"Reservation","Contratto preliminare":"Preliminary contract","Struttura completata":"Structure completed","Edificio completato":"Building completed","Rogito e consegna chiavi":"Deed and handover of keys",
+"Percentuali da confermare. Ogni somma versata prima del rogito è garantita da fideiussione bancaria, e al rogito viene consegnata la polizza decennale postuma, come previsto per gli immobili da costruire (D.Lgs. 122/2005).":"Percentages to be confirmed. Every payment made before the deed is secured by a bank guarantee, and a ten-year building warranty policy is handed over at the deed, as required for off-plan properties under Italian law (Legislative Decree 122/2005).",
+"Richiedi il piano dettagliato":"Request the detailed plan","Dal primo scavo alle chiavi":"From groundbreaking to keys","Avanzamento del cantiere":"Construction progress","24 mesi dall’avvio dei lavori alla consegna. Tappe intermedie indicative, da confermare con il cronoprogramma del cantiere.":"24 months from the start of works to handover. Intermediate milestones are indicative and will be confirmed by the construction schedule.",
+"Avvio cantiere":"Site opening","Permesso di costruire, recinzione e allestimento del cantiere.":"Building permit, hoarding and site set-up.","Scavi e fondazioni":"Excavation and foundations","Opere di contenimento del terreno e fondazioni.":"Retaining works and foundations.","Telaio in cemento armato, solai e copertura.":"Reinforced concrete frame, floor slabs and roof.","Facciate e impianti":"Façades and building systems","Pietra in facciata, serramenti, impianti e ascensori.":"Stone cladding, windows, building systems and lifts.","Finiture e spazi comuni":"Finishes and shared spaces","Interni delle residenze, hall, palestra e giardini.":"Residence interiors, lobby, gym and gardens.","Agibilità e consegna":"Occupancy and handover","Collaudi, certificato di agibilità, rogito e chiavi.":"Final inspections, occupancy certificate, deed and keys.",
+"Iniziamo":"Let’s begin","Entra nel mondo di":"Enter the world of","Lasciaci i tuoi recapiti: un consulente ti invierà planimetrie e listino e organizzerà una presentazione privata.":"Leave your details: an advisor will send you floor plans and the price list and arrange a private presentation.",
+"Nome":"First name","Cognome":"Last name","Email":"Email","Inserisci un’email valida, ad esempio nome@esempio.it.":"Enter a valid email, for example name@example.com.","Telefono":"Phone","Qualsiasi":"Any","Sei un agente immobiliare?":"Are you a real estate agent?","No":"No","Sì":"Yes",
+"Acconsento al trattamento dei miei dati secondo l’informativa privacy.":"I consent to the processing of my data in accordance with the privacy policy.","Accetta l’informativa privacy per poter essere ricontattato.":"Please accept the privacy policy so we can get back to you.","Richiedi una visita":"Request a visit",
+"Grazie. In questa anteprima non viene inviato nulla: il sito definitivo inoltrerà la richiesta all’ufficio vendite.":"Thank you. Nothing is sent in this preview: the final site will forward your request to the sales office.",
+"Esplora":"Explore","Telefono da confermare":"Phone to be confirmed","Email da confermare":"Email to be confirmed","Richiedi informazioni":"Request information",
+"Render, illustrazioni, modello 3D e dati hanno valore indicativo e non contrattuale. Distribuzioni, superfici, finiture e prezzi possono variare durante la progettazione e l’iter autorizzativo.":"Renders, illustrations, the 3D model and data are indicative and not contractual. Layouts, floor areas, finishes and prices may change during design and the permitting process.",
+"© 2026 Pelio 6. Tutti i diritti riservati. Informativa privacy.":"© 2026 Pelio 6. All rights reserved. Privacy policy.",
+"Principale":"Main","Pelio 6, home page":"Pelio 6, home page","Render di Pelio 6 al tramonto: l’edificio in pietra chiara con balconi fioriti, tetto giardino e giardini al piano terra":"Render of Pelio 6 at sunset: the pale stone building with flowering balconies, roof garden and ground-floor gardens","Pelio 6 al tramonto":"Pelio 6 at sunset",
+"Edificio semplificato. Seleziona un piano per filtrare le residenze.":"Simplified building. Select a floor to filter the residences.","Scegli un piano":"Choose a floor","Mappa di Sturla e Genova con i luoghi vicini":"Map of Sturla and Genoa with nearby places","Scala della mappa":"Map scale",
+"Pelio 6, i giardini privati del piano terra":"Pelio 6, the private ground-floor gardens","Render di Pelio 6: giardini privati del piano terra con portafinestre, prato e fioriere in pietra":"Render of Pelio 6: private ground-floor gardens with French windows, lawn and stone planters","Planimetria schematica":"Schematic floor plan","Immagine precedente":"Previous image","Immagine successiva":"Next image","Galleria dei render":"Render gallery",
+"Render di Pelio 6: dall’alto, cinque piani in pietra chiara e il tetto giardino":"Render of Pelio 6: from above, five storeys in pale stone and the roof garden","Render di Pelio 6: al tramonto, le finestre accese e le terrazze sul tetto":"Render of Pelio 6: at sunset, lit windows and the roof terraces","Render di Pelio 6: il tetto, pergolati, piante e pannelli solari in copertura":"Render of Pelio 6: the roof, pergolas, planting and solar panels","Render di Pelio 6: nel quartiere, tra i palazzi colorati di sturla":"Render of Pelio 6: in the neighbourhood, among the colourful buildings of Sturla","Render di Pelio 6: i giardini, spazi verdi privati per le residenze al piano terra":"Render of Pelio 6: the gardens, private green spaces for the ground-floor residences",
+"Render della hall di Pelio 6: bancone della reception in travertino, poltrone e un ulivo accanto alla vetrata":"Render of the Pelio 6 lobby: travertine reception desk, armchairs and an olive tree by the glazing","Render della palestra di Pelio 6: attrezzi cardio e funzionali, pavimento tecnico e vetrate sul giardino":"Render of the Pelio 6 gym: cardio and functional equipment, sports flooring and glazing onto the garden","Render di Pelio 6 al tramonto visto dall’alto, con le finestre accese e le terrazze sul tetto":"Render of Pelio 6 at sunset seen from above, with lit windows and roof terraces",
+"La spiaggia alla foce del torrente, con stabilimenti e passeggiata a mare.":"The beach at the mouth of the stream, with beach clubs and a seafront promenade.","Il borgo marinaro dei pescatori, in fondo a Corso Italia.":"The old fishing village at the end of Corso Italia.","Due chilometri di passeggiata sugli scogli, tra i parchi e il mare.":"Two kilometres of clifftop promenade between the parks and the sea.","Stazione principale del Levante, con Frecce e Intercity.":"Genoa’s main eastern station, with Frecce high-speed and Intercity trains.","Il cuore della città, con il Teatro Carlo Felice e Palazzo Ducale.":"The heart of the city, with the Carlo Felice theatre and Palazzo Ducale.","Il porto storico, l’Acquario e la passeggiata sul mare.":"The historic harbour, the Aquarium and the waterfront promenade.","Aeroporto Cristoforo Colombo di Genova.":"Genoa Cristoforo Colombo Airport.",
+"tocca di nuovo per vederle tutte":"tap again to see them all","Caricamento modello 3D…":"Loading 3D model…","Trascina per ruotare · rotella per lo zoom · clicca un piano":"Drag to rotate · scroll to zoom · click a floor","Trascina per ruotare · tocca un piano":"Drag to rotate · tap a floor","Modello 3D non disponibile su questo dispositivo":"3D model not available on this device","Modello 3D non disponibile":"3D model not available",
+"Lingua":"Language"
+  };
+  const P=[
+    [/^([\d,]+) (m|km|M|KM)$/,(m,n,u)=>n.replace(",",".")+" "+u],
+    [/^(\d+) min a piedi$/,(m,n)=>n+" min walk"],
+    [/^(\d+) min in auto$/,(m,n)=>n+" min drive"],
+    [/^(\d+) residenz[ae]$/,(m,n)=>n+(n==="1"?" residence":" residences")],
+    [/^Piano (\d+)$/,(m,n)=>"Floor "+n],
+    [/^Mese (\d+)$/,(m,n)=>"Month "+n],
+    [/^\+(\d+) mesi$/,(m,n)=>"+"+n+" months"],
+    [/^Mostra tutte le residenze \((\d+)\)$/,(m,n)=>"Show all residences ("+n+")"],
+    [/^Caricamento modello 3D… ?(\d+) ?%$/,(m,n)=>"Loading 3D model… "+n+"%"],
+    [/^(\d+) m²$/,m=>m]
+  ];
+  const norm=s=>s.replace(/\s+/g," ").trim();
+  const UP={};for(const k in D)UP[k.toUpperCase()]=D[k].toUpperCase();
+  const one=s=>{if(s in D)return D[s];if(s in UP)return UP[s];for(const [r,f] of P){if(r.test(s))return s.replace(r,f)}return null};
+  const tr=raw=>{const s=norm(raw);if(!s)return null;
+    let o=one(s);
+    if(o==null&&s.includes(" · ")){const parts=s.split(" · ").map(p=>{let t=one(p);if(t==null&&p.includes(", ")){const q=p.split(", ").map(x=>one(x)??x);t=q.join(", ")}return t??p});o=parts.join(" · ")}
+    if(o==null&&s.includes(", ")){const parts=s.split(", ");const q=parts.map(one);if(q.some(x=>x!=null))o=q.map((x,i)=>x??parts[i]).join(", ")}
+    if(o==null||o===s)return null;
+    return raw.match(/^\s*/)[0]+o+raw.match(/\s*$/)[0]};
+  window.P6_TR=tr;
+
+  const ATTRS=["alt","aria-label","title","placeholder","data-label"];
+  const TX=new WeakMap(),AT=new WeakMap();
+  let lang="it";
+  const skip=n=>{const p=n.parentNode;return !p||p.nodeName==="SCRIPT"||p.nodeName==="STYLE"||(p.closest&&p.closest("[data-no-tr]"))};
+  const doText=n=>{if(skip(n))return;const cur=n.nodeValue,r=TX.get(n);if(r&&cur===r.en)return;const en=tr(cur);if(en==null)return;TX.set(n,{it:cur,en});n.nodeValue=en};
+  const doAttr=(el,a)=>{const cur=el.getAttribute(a);if(cur==null)return;let m=AT.get(el);if(m&&m[a]&&m[a].en===cur)return;const en=tr(cur);if(en==null)return;if(!m){m={};AT.set(el,m)}m[a]={it:cur,en};el.setAttribute(a,en)};
+  const walk=(root,fT,fA)=>{if(root.nodeType===3){fT(root);return}if(root.nodeType!==1)return;
+    const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let n;while(n=w.nextNode())fT(n);
+    const els=[root,...root.querySelectorAll("*")];for(const el of els)for(const a of ATTRS)if(el.hasAttribute&&el.hasAttribute(a))fA(el,a)};
+  const restoreT=n=>{const r=TX.get(n);if(r&&n.nodeValue===r.en)n.nodeValue=r.it};
+  const restoreA=(el,a)=>{const m=AT.get(el);if(m&&m[a]&&el.getAttribute(a)===m[a].en)el.setAttribute(a,m[a].it)};
+  const META={it:{title:document.title,desc:(document.querySelector('meta[name="description"]')||{}).content},en:{title:"Pelio 6 · Private residences in Genoa",desc:"Pelio 6, private residences in Via Pelio, Genoa."}};
+  const mo=new MutationObserver(ms=>{if(lang!=="en")return;for(const m of ms){
+    if(m.type==="characterData")doText(m.target);
+    else if(m.type==="attributes")doAttr(m.target,m.attributeName);
+    else m.addedNodes.forEach(n=>walk(n,doText,doAttr))}});
+  const btns=[...document.querySelectorAll("[data-lang]")];
+  const set=l=>{if(l===lang)return;lang=l;
+    if(l==="en"){walk(document.body,doText,doAttr);mo.observe(document.body,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:ATTRS})}
+    else{mo.disconnect();walk(document.body,restoreT,restoreA)}
+    document.documentElement.lang=l;document.title=META[l].title;const md=document.querySelector('meta[name="description"]');if(md)md.content=META[l].desc;
+    btns.forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.lang===l)));
+    try{const u=new URL(location.href);if(l==="en")u.searchParams.set("lang","en");else u.searchParams.delete("lang");history.replaceState(history.state,"",u)}catch(e){}
+  };
+  btns.forEach(b=>b.addEventListener("click",()=>set(b.dataset.lang)));
+  /* Italian on landing; only an explicit ?lang=en share link opens in English. */
+  if(new URLSearchParams(location.search).get("lang")==="en")set("en");
+  window.P6_LANG=set;
 })();
 </script>
 
