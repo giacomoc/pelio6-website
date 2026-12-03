@@ -263,12 +263,19 @@ td .p6-link{padding:4px 0 8px}
 .loc-panel svg{position:absolute;inset:0;width:100%;height:100%}
 .map-views{position:absolute;top:var(--space-6);right:var(--space-6);z-index:1}
 .map-views .pill{padding:8px 12px;font-size:11px}
+.map-views .pill{background:var(--scrim);border-color:var(--oro)}.map-views .pill[aria-pressed="true"]{background:var(--oro)}
 .loc-panel .pin{cursor:pointer;outline:none;transition:opacity .4s var(--ease-palazzo)}
 .loc-panel .pin:focus-visible circle:first-child{stroke:var(--lanterna);stroke-width:1}
 .loc-panel svg text{pointer-events:none}
 .loc-note{margin-top:var(--space-4)}
 @media (max-width:768px){#places .p6-index__item{flex-wrap:wrap;row-gap:6px}#places .p6-index__meta{flex-basis:100%;margin-left:calc(2.4em*11/11 + 26px + var(--space-6) - 26px)}}
-.loc-panel .caption{position:absolute;left:var(--space-6);bottom:var(--space-6);right:var(--space-6);color:var(--panna)}
+.loc-panel{background:#e9e5dc}
+.gmap{position:absolute;inset:0;width:100%;height:100%;border:0;pointer-events:none;filter:saturate(.55) contrast(.96) brightness(1.02)}
+.map-foot{position:absolute;left:var(--space-4);bottom:var(--space-4);right:var(--space-4);display:flex;flex-wrap:wrap;gap:var(--space-2);align-items:center;justify-content:space-between;z-index:1}
+.map-foot .caption{color:var(--panna);background:var(--scrim);padding:8px 14px;border-radius:var(--radius-pill);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+.map-dir{font:400 11px/1 var(--font-sans);letter-spacing:.16em;text-transform:uppercase;color:var(--on-oro);background:var(--oro);padding:10px 14px;border-radius:var(--radius-pill);text-decoration:none;white-space:nowrap}
+@media (pointer:coarse){.map-dir{min-height:44px;display:inline-flex;align-items:center}}
+.loc-panel svg text{paint-order:stroke;stroke:#fffdf8;stroke-width:3.5px;stroke-linejoin:round}
 
 /* statement band */
 .center{display:flex;flex-direction:column;align-items:center;gap:var(--space-10);text-align:center;padding-block:var(--space-40)}
@@ -639,9 +646,10 @@ button,.pill,.p6-btn,.round,.p6-nav__menu{user-select:none;-webkit-user-select:n
         <p class="caption muted loc-note">Distanze in linea d’aria da Via Pelio, Sturla; tempi stimati su percorso stradale.</p>
       </div>
       <figure class="loc-panel" aria-label="Mappa di Sturla e Genova con i luoghi vicini">
+        <iframe class="gmap" id="gmap" title="Google Maps" tabindex="-1" aria-hidden="true" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
         <svg id="map" viewBox="0 0 400 500"></svg>
         <div class="pills map-views" role="group" aria-label="Scala della mappa"><button type="button" class="pill" data-view="q" aria-pressed="true">Quartiere</button><button type="button" class="pill" data-view="c" aria-pressed="false">Città</button></div>
-        <figcaption class="caption" id="mapCap">Mappa</figcaption>
+        <figcaption class="map-foot"><span class="caption" id="mapCap">Mappa</span><a class="map-dir" id="mapDir" href="https://www.google.com/maps" target="_blank" rel="noopener">Percorso su Google Maps <span aria-hidden="true">↗</span></a></figcaption>
       </figure>
     </div>
   </div>
@@ -924,24 +932,36 @@ g.addEventListener("mouseleave",()=>{delete g.dataset.h;paint()});
     // walking: street distance ~1.3x straight line at 80 m/min; car: ~1.4x at ~25 km/h in town, ~42 km/h when the trip uses the motorway
     p.t=p.mode==="walk"?Math.max(1,Math.round(p.m*1.3/80)):Math.max(3,Math.round(p.m*1.4/(p.m>8000?700:416)));
     p.meta=`${fmtD(p.m)} · ${p.t} min ${p.mode==="walk"?"a piedi":"in auto"}`});
-  // schematic Genova coastline (lng,lat), west to east
-  const coast=[[8.80,44.418],[8.835,44.408],[8.87,44.410],[8.895,44.405],[8.905,44.404],[8.918,44.408],[8.926,44.411],[8.934,44.404],[8.943,44.398],[8.950,44.393],[8.957,44.391],[8.965,44.391],[8.972,44.3905],[8.976,44.3925],[8.979,44.3935],[8.986,44.392],[8.993,44.390],[9.005,44.387],[9.015,44.385],[9.025,44.383],[9.037,44.380],[9.06,44.378]];
-  const VIEWS={q:{c:{lat:44.3948,lng:8.9775},span:2200},c:{c:{lat:44.402,lng:8.94},span:21000}};// span = metres across the 400px width
+  /* real Google Maps underneath (keyless embed, not interactive itself); pins are drawn on top in the same Web Mercator projection */
   let view="q";
   const pl=document.getElementById("places"),pt=document.getElementById("placeText"),mc=document.getElementById("mapCap");
-  const map=document.getElementById("map");
-  const proj=(p)=>{const v=VIEWS[view],k=400/v.span,r=Math.PI/180;return [200+(p.lng-v.c.lng)*r*6371000*Math.cos(v.c.lat*r)*k,250-(p.lat-v.c.lat)*r*6371000*k]};
-  const sea=el("path",{fill:C.mare},map);
-  const grid=el("g",{stroke:C.panna,opacity:.1,"stroke-width":1},map);
-  const route=el("line",{stroke:C.lant,"stroke-width":1.2,"stroke-dasharray":"3 4"},map);
-  const scale=el("g",{},map),scaleL=el("line",{stroke:C.panna,"stroke-width":1,opacity:.6},scale),scaleT=el("text",{fill:C.panna,opacity:.7,"font-family":"Work Sans, sans-serif","font-size":10,"letter-spacing":"1.5"},scale);
-  const ring=el("circle",{r:22,fill:"none",stroke:C.oro,"stroke-width":1},map),hdot=el("circle",{r:4,fill:C.oro},map);
-  const hl=el("text",{fill:C.oro,"font-family":"Work Sans, sans-serif","font-size":11,"letter-spacing":"2"},map);hl.textContent="PELIO 6";
+  const map=document.getElementById("map"),gmap=document.getElementById("gmap"),dirA=document.getElementById("mapDir");
+  const mx=lng=>(lng+180)/360,my=lat=>{const t=Math.sin(lat*Math.PI/180);return .5-Math.log((1+t)/(1-t))/(4*Math.PI)};
+  const unx=x=>x*360-180,uny=y=>Math.atan(Math.sinh(Math.PI*(1-2*y)))*180/Math.PI;
+  let G={z:15,cx:mx(SITE.lng),cy:my(SITE.lat),s:1,lat:SITE.lat,lng:SITE.lng},glang=document.documentElement.lang||"it";
+  function fit(){
+    const r=map.getBoundingClientRect();if(!r.width)return false;const s=r.width/400;
+    const pts=[SITE,...places.filter(p=>view==="c"?true:p.m<1500)];
+    const xs=pts.map(p=>mx(p.lng)),ys=pts.map(p=>my(p.lat));
+    const x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys);
+    const uw=r.width*.84,uh=r.height*.66;
+    let z=Math.floor(Math.log2(Math.min(uw/((x1-x0)*256),uh/((y1-y0)*256))));z=Math.max(9,Math.min(16,z));
+    const lat=+uny((y0+y1)/2).toFixed(5),lng=+unx((x0+x1)/2).toFixed(5);
+    G={z,s,lat,lng,cx:mx(lng),cy:my(lat)};
+    const src=`https://maps.google.com/maps?ll=${lat},${lng}&z=${z}&t=m&hl=${glang}&output=embed`;
+    if(gmap.getAttribute("src")!==src)gmap.setAttribute("src",src);
+    return true;
+  }
+  const proj=p=>{const W=256*2**G.z/G.s;return [200+(mx(p.lng)-G.cx)*W,250+(my(p.lat)-G.cy)*W]};
+  const route=el("line",{stroke:C.ink,"stroke-width":1.6,"stroke-dasharray":"4 4"},map);
+  const scale=el("g",{},map),scaleL=el("line",{stroke:C.ink,"stroke-width":1.5},scale),scaleT=el("text",{fill:C.ink,"font-family":"Work Sans, sans-serif","font-size":10,"letter-spacing":"1.5"},scale);
+  const ring=el("circle",{r:16,fill:C.oro,"fill-opacity":.25,stroke:C.oro,"stroke-width":1.5},map),hdot=el("circle",{r:6,fill:C.oro,stroke:C.ink,"stroke-width":1.5},map);
+  const hl=el("text",{fill:C.ink,"font-family":"Work Sans, sans-serif","font-size":11.5,"font-weight":500,"letter-spacing":"2"},map);hl.textContent="PELIO 6";
   const pins=places.map((p,i)=>{
     const g=el("g",{class:"pin",tabindex:"0",role:"button","aria-label":`${p.n}, ${p.meta}`},map);
     el("circle",{r:20,fill:"transparent"},g);
-    const dot=el("circle",{r:4,fill:C.panna},g);
-    const lab=el("text",{y:-12,"text-anchor":"middle",fill:C.panna,"font-family":"Work Sans, sans-serif","font-size":10.5,"letter-spacing":"1.2"},g);lab.textContent=p.n.toUpperCase();
+    const dot=el("circle",{r:5,fill:C.ink,stroke:"#fffdf8","stroke-width":2},g);
+    const lab=el("text",{y:-12,"text-anchor":"middle",fill:C.ink,"font-family":"Work Sans, sans-serif","font-size":10.5,"font-weight":500,"letter-spacing":"1.2"},g);lab.textContent=p.n.toUpperCase();
     const act=()=>setPlace(i,true);
     g.addEventListener("click",act);g.addEventListener("mouseenter",act);g.addEventListener("focus",act);
     g.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();act()}});
@@ -950,28 +970,29 @@ g.addEventListener("mouseleave",()=>{delete g.dataset.h;paint()});
   const vbtn=[...document.querySelectorAll("[data-view]")];
   vbtn.forEach(b=>b.addEventListener("click",()=>{view=b.dataset.view;draw()}));
   let cur=0;
+  const nice=[50,100,200,500,1000,2000,5000,10000];
   function draw(){
     vbtn.forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.view===view)));
-    const cs=coast.map(([lng,lat])=>proj({lat,lng}));
-    sea.setAttribute("d","M"+cs.map(p=>p.map(n=>n.toFixed(1)).join(" ")).join(" L")+" L2000 2000 L-2000 2000Z");
-    grid.innerHTML="";const step=view==="q"?500:2000,k=400/VIEWS[view].span;
-    for(let x=200%(step*k);x<400;x+=step*k)el("line",{x1:x,y1:0,x2:x,y2:500},grid);
-    for(let y=250%(step*k);y<500;y+=step*k)el("line",{x1:0,y1:y,x2:400,y2:y},grid);
-    const bar=view==="q"?500:2000;scaleL.setAttribute("x1",24);scaleL.setAttribute("x2",24+bar*k);scaleL.setAttribute("y1",76);scaleL.setAttribute("y2",76);scaleT.setAttribute("x",24);scaleT.setAttribute("y",68);scaleT.textContent=fmtD(bar).toUpperCase();
-    const [hx,hy]=proj(SITE);[ring,hdot].forEach(c=>{c.setAttribute("cx",hx);c.setAttribute("cy",hy)});const rr=view==="q"?22:12;ring.setAttribute("r",rr);hl.setAttribute("text-anchor","middle");hl.setAttribute("x",hx);hl.setAttribute("y",hy-rr-10);
-    places.forEach((p,i)=>{const [x,y]=proj(p),inView=x>-10&&x<410&&y>-10&&y<510&&!(view==="c"&&p.m<1500);const P=pins[i];P.g.firstChild.setAttribute("r",view==="q"?20:10);
+    fit();
+    const mpu=156543.03392*Math.cos(G.lat*Math.PI/180)/2**G.z*G.s;// metres per svg unit
+    const bar=nice.filter(n=>n/mpu<=110).pop()||50;
+    scaleL.setAttribute("x1",24);scaleL.setAttribute("x2",24+bar/mpu);scaleL.setAttribute("y1",36);scaleL.setAttribute("y2",36);scaleT.setAttribute("x",24);scaleT.setAttribute("y",28);scaleT.textContent=fmtD(bar).toUpperCase();
+    const [hx,hy]=proj(SITE);[ring,hdot].forEach(c=>{c.setAttribute("cx",hx);c.setAttribute("cy",hy)});hl.setAttribute("text-anchor","middle");hl.setAttribute("x",hx);hl.setAttribute("y",hy-26);
+    places.forEach((p,i)=>{const [x,y]=proj(p),inView=x>-10&&x<410&&y>-10&&y<510&&!(view==="c"&&p.m<1500);const P=pins[i];P.g.firstChild.setAttribute("r",view==="q"?20:12);
       P.g.setAttribute("transform",`translate(${x.toFixed(1)} ${y.toFixed(1)})`);P.g.style.display=inView?"":"none";
-      const on=i===cur;P.dot.setAttribute("r",on?6.5:4);P.dot.setAttribute("fill",on?C.lant:C.panna);P.g.style.opacity=on?1:.75;
-      P.lab.style.display=on?"":"none";P.lab.setAttribute("y",y<hy?-14:24);
-      P.lab.setAttribute("fill",on?C.lant:C.panna);
-      // keep labels inside the panel
+      const on=i===cur;P.dot.setAttribute("r",on?7:5);P.dot.setAttribute("fill",on?C.rosso:C.ink);P.g.style.opacity=on?1:.85;
+      P.lab.style.display=on?"":"none";P.lab.setAttribute("y",y<hy?-16:26);
+      P.lab.setAttribute("fill",on?C.rosso:C.ink);
       P.lab.setAttribute("text-anchor",x<90?"start":x>310?"end":"middle");P.lab.setAttribute("x",x<90?-6:x>310?6:0);
       if(on){route.setAttribute("x1",hx);route.setAttribute("y1",hy);route.setAttribute("x2",x);route.setAttribute("y2",y)}});
+    const p=places[cur];dirA.href=`https://www.google.com/maps/dir/?api=1&origin=${SITE.lat},${SITE.lng}&destination=${p.lat},${p.lng}&travelmode=${p.mode==="walk"?"walking":"driving"}&hl=${glang}`;
   }
+  if("ResizeObserver" in window){let rt;new ResizeObserver(()=>{clearTimeout(rt);rt=setTimeout(draw,120)}).observe(map)}
+  document.addEventListener("p6:lang",e=>{glang=e.detail;draw()});
   function setPlace(i,fromMap){
     cur=i;const p=places[i];
     pl.querySelectorAll(".p6-index__item").forEach((b,j)=>{if(j===i)b.setAttribute("aria-current","true");else b.removeAttribute("aria-current")});
-    const [x,y]=proj(p);if(x<0||x>400||y<0||y>500)view="c";
+    if(p.m>=1500)view="c";
     if(!fromMap&&view==="c"&&p.m<1500)view="q";
     pt.textContent=p.d;mc.textContent=`${p.n} · ${p.meta}`;
     draw();
@@ -1137,7 +1158,7 @@ g.addEventListener("mouseleave",()=>{delete g.dataset.h;paint()});
 "Render della hall di Pelio 6: bancone della reception in travertino, poltrone e un ulivo accanto alla vetrata":"Render of the Pelio 6 lobby: travertine reception desk, armchairs and an olive tree by the glazing","Render della palestra di Pelio 6: attrezzi cardio e funzionali, pavimento tecnico e vetrate sul giardino":"Render of the Pelio 6 gym: cardio and functional equipment, sports flooring and glazing onto the garden","Render di Pelio 6 al tramonto visto dall’alto, con le finestre accese e le terrazze sul tetto":"Render of Pelio 6 at sunset seen from above, with lit windows and roof terraces",
 "La spiaggia alla foce del torrente, con stabilimenti e passeggiata a mare.":"The beach at the mouth of the stream, with beach clubs and a seafront promenade.","Il borgo marinaro dei pescatori, in fondo a Corso Italia.":"The old fishing village at the end of Corso Italia.","Due chilometri di passeggiata sugli scogli, tra i parchi e il mare.":"Two kilometres of clifftop promenade between the parks and the sea.","Stazione principale del Levante, con Frecce e Intercity.":"Genoa’s main eastern station, with Frecce high-speed and Intercity trains.","Il cuore della città, con il Teatro Carlo Felice e Palazzo Ducale.":"The heart of the city, with the Carlo Felice theatre and Palazzo Ducale.","Il porto storico, l’Acquario e la passeggiata sul mare.":"The historic harbour, the Aquarium and the waterfront promenade.","Aeroporto Cristoforo Colombo di Genova.":"Genoa Cristoforo Colombo Airport.",
 "tocca di nuovo per vederle tutte":"tap again to see them all","Caricamento modello 3D…":"Loading 3D model…","Trascina per ruotare · rotella per lo zoom · clicca un piano":"Drag to rotate · scroll to zoom · click a floor","Trascina per ruotare · tocca un piano":"Drag to rotate · tap a floor","Modello 3D non disponibile su questo dispositivo":"3D model not available on this device","Modello 3D non disponibile":"3D model not available",
-"Lingua":"Language","Tutte":"All","Solo disponibili":"Available only","Solo residenze disponibili":"Available residences only","residenze corrispondono ai filtri":"residences match your filters","residenza corrisponde ai filtri":"residence matches your filters","Nessuna residenza corrisponde ai filtri.":"No residence matches your filters."
+"Lingua":"Language","Percorso su Google Maps":"Directions on Google Maps","Tutte":"All","Solo disponibili":"Available only","Solo residenze disponibili":"Available residences only","residenze corrispondono ai filtri":"residences match your filters","residenza corrisponde ai filtri":"residence matches your filters","Nessuna residenza corrisponde ai filtri.":"No residence matches your filters."
   };
   const P=[
     [/^([\d,]+) (m|km|M|KM)$/,(m,n,u)=>n.replace(",",".")+" "+u],
@@ -1184,6 +1205,7 @@ g.addEventListener("mouseleave",()=>{delete g.dataset.h;paint()});
     else{mo.disconnect();walk(document.body,restoreT,restoreA)}
     document.documentElement.lang=l;document.title=META[l].title;const md=document.querySelector('meta[name="description"]');if(md)md.content=META[l].desc;
     btns.forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.lang===l)));
+    document.dispatchEvent(new CustomEvent("p6:lang",{detail:l}));
     try{const u=new URL(location.href);if(l==="en")u.searchParams.set("lang","en");else u.searchParams.delete("lang");history.replaceState(history.state,"",u)}catch(e){}
   };
   btns.forEach(b=>b.addEventListener("click",()=>set(b.dataset.lang)));
