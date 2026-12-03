@@ -108,16 +108,14 @@ section{scroll-margin-top:100px}
 .p6-nav__bars{width:20px;height:7px;border-top:1px solid currentColor;border-bottom:1px solid currentColor}
 .p6-nav__mark{display:inline-flex;color:var(--oro)}
 .p6-nav__end{justify-self:end}
-.p6-nav__end{display:flex;align-items:center;gap:10px}
 .lang-sw{display:inline-flex;align-items:center;gap:2px;padding:3px;border:1px solid var(--line-inverse);border-radius:var(--radius-pill)}
 .lang-sw button{font:400 11px/1 var(--font-sans);letter-spacing:.16em;color:var(--panna);background:none;border:0;border-radius:var(--radius-pill);padding:9px 9px 9px 11px;cursor:pointer;opacity:.7;transition:background-color .4s var(--ease-palazzo),color .4s var(--ease-palazzo),opacity .4s}
 .lang-sw button[aria-pressed="true"]{background:var(--panna);color:var(--ardesia);opacity:1;cursor:default}
 .lang-sw button:focus-visible{outline:2px solid var(--lanterna);outline-offset:2px}
 @media (hover:hover) and (pointer:fine){.lang-sw button[aria-pressed="false"]:hover{opacity:1}}
-.lang-sw--menu{grid-column:1/-1;justify-self:start;margin-bottom:var(--space-4)}
-.lang-sw--menu button{font-size:12px;padding:13px 16px 13px 18px}
-@media (max-width:480px){.p6-nav .lang-sw{display:none}.menu{align-content:start}.lang-sw--menu{margin-bottom:calc(var(--space-6) - var(--space-10))}}
-@media (min-width:481px){.lang-sw--menu{display:none}}
+.lang-corner{position:fixed;z-index:41;top:calc(var(--space-5) + env(safe-area-inset-top,0px));right:var(--gr);height:58px;display:flex;align-items:center}
+.lang-corner .lang-sw{background:var(--scrim);-webkit-backdrop-filter:blur(20px) saturate(1.2);backdrop-filter:blur(20px) saturate(1.2)}
+@media (max-width:1079px){.lang-corner{position:absolute;top:calc(var(--space-5) + env(safe-area-inset-top,0px) + 66px);height:auto;right:max(16px,env(safe-area-inset-right,0px),calc((100% - 680px)/2))}}
 @media (pointer:coarse){.lang-sw button{min-height:44px;min-width:44px}}
 .p6-nav .p6-btn{padding:11px 22px}
 .p6-nav :focus-visible{outline-color:var(--lanterna)}
@@ -480,16 +478,16 @@ button,.pill,.p6-btn,.round,.p6-nav__menu{user-select:none;-webkit-user-select:n
 </svg>
 
 <div class="progress" id="progress" aria-hidden="true"></div>
+<div class="lang-corner"><div class="lang-sw" role="group" aria-label="Lingua"><button type="button" data-lang="it" lang="it" aria-pressed="true">IT</button><button type="button" data-lang="en" lang="en" aria-pressed="false">EN</button></div></div>
 <div class="navwrap">
   <nav class="p6-nav" aria-label="Principale">
     <button type="button" class="p6-nav__menu" id="menuBtn" aria-expanded="false" aria-controls="menu"><span class="p6-nav__bars" aria-hidden="true"></span><span class="lbl" id="menuLbl">Menu</span></button>
     <a class="p6-nav__mark" href="#top" aria-label="Pelio 6, home page"><svg class="logo" height="15" width="104" role="img" aria-label="Pelio 6"><use href="#wordmark"/></svg></a>
-    <div class="p6-nav__end"><div class="lang-sw" role="group" aria-label="Lingua"><button type="button" data-lang="it" lang="it" aria-pressed="true">IT</button><button type="button" data-lang="en" lang="en" aria-pressed="false">EN</button></div><a class="p6-btn p6-btn--outline p6-dark" href="#inquire"><span class="p6-roll"><span>Contatti</span><span aria-hidden="true">Contatti</span></span></a></div>
+    <div class="p6-nav__end"><a class="p6-btn p6-btn--outline p6-dark" href="#inquire"><span class="p6-roll"><span>Contatti</span><span aria-hidden="true">Contatti</span></span></a></div>
   </nav>
 </div>
 
 <div class="menu on-dark" id="menu" hidden>
-  <div class="lang-sw lang-sw--menu" role="group" aria-label="Lingua"><button type="button" data-lang="it" lang="it" aria-pressed="true">IT</button><button type="button" data-lang="en" lang="en" aria-pressed="false">EN</button></div>
   <ul>
     <li><a href="#top"><span class="numeral">01</span>Home</a></li>
     <li><a href="#explorer"><span class="numeral">02</span>Esperienza 3D</a></li>
