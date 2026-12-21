@@ -766,6 +766,21 @@ footer .legal{max-width:none}
   .lang-sw button{position:relative;font-size:9.5px;letter-spacing:.14em;padding:6px 7px 6px 8.5px;min-height:0;min-width:0}
   .lang-sw button::after{content:"";position:absolute;inset:-8px -3px}
 }
+
+/* Posizione on phones and tablets: the map comes first and stays pinned under the nav while the list scrolls under it */
+.p6-index__desc,.loc-hint{display:none}
+@media (max-width:900px){
+  #location .split{display:flex;flex-direction:column;gap:var(--space-6)}
+  #location .loc-panel{order:-1;position:sticky;top:calc(84px + env(safe-area-inset-top,0px));z-index:3;align-self:center;width:min(100%,calc((100svh - 84px) * .56 * .8));box-shadow:0 0 0 100vmax #fff;clip-path:inset(0 -100vmax 0 -100vmax)}
+  #location .loc-panel::after{content:"";position:absolute;inset:auto 0 0 0;height:1px;background:var(--line)}
+  #location h2{margin-bottom:var(--space-8)!important}
+  .loc-hint{display:block;margin:-8px 0 var(--space-4)}
+  #places .p6-index__item{font-size:26px;padding:12px 0 10px}
+  #places .p6-index__desc{font:300 14px/1.5 var(--font-sans);letter-spacing:0;text-transform:none;color:var(--ink-muted);flex-basis:100%;margin:6px 0 2px 51px}
+  #places .p6-index__item[aria-current="true"] .p6-index__desc{display:block}
+  #placeText{display:none}
+  .map-foot .caption{display:none}
+}
 </style>
 </head>
 <body>
@@ -924,6 +939,7 @@ footer .legal{max-width:none}
     <div class="split" style="align-items:start">
       <div>
         <p class="eyebrow">Nei dintorni</p>
+        <p class="caption muted loc-hint">Tocca un luogo per vederlo sulla mappa</p>
         <ul class="p6-index" id="places"></ul>
         <p class="body muted" style="margin-top:var(--space-8)" id="placeText"></p>
         <p class="caption muted loc-note">Distanze in linea d’aria da Via Pelio, Sturla; tempi stimati su percorso stradale.</p>
@@ -1280,7 +1296,7 @@ g.addEventListener("mouseleave",()=>{delete g.dataset.h;paint()});
   }
   places.forEach((p,i)=>{
     const li=document.createElement("li");
-    li.innerHTML=`<button type="button" class="p6-index__item"><span class="p6-index__num" aria-hidden="true">${String(i+1).padStart(2,"0")}</span><span class="p6-index__label">${p.n}</span><span class="p6-index__meta">${p.meta}</span></button>`;
+    li.innerHTML=`<button type="button" class="p6-index__item"><span class="p6-index__num" aria-hidden="true">${String(i+1).padStart(2,"0")}</span><span class="p6-index__label">${p.n}</span><span class="p6-index__meta">${p.meta}</span><span class="p6-index__desc">${p.d}</span></button>`;
     const b=li.firstChild;b.addEventListener("click",()=>setPlace(i));b.addEventListener("mouseenter",()=>setPlace(i));b.addEventListener("focus",()=>setPlace(i));
     pl.appendChild(li);
   });
@@ -1373,7 +1389,7 @@ g.addEventListener("mouseleave",()=>{delete g.dataset.h;paint()});
 "Menu":"Menu","Chiudi":"Close","Contatti":"Contact","Home":"Home","Esperienza 3D":"3D experience","Posizione":"Location","Residenze":"Residences","Galleria":"Gallery","Servizi":"Services","Piano dei pagamenti":"Payment plan",
 "Via Pelio, Genova":"Via Pelio, Genoa","Indirizzo e telefono dell’ufficio vendite in via di definizione.":"Sales office address and phone number to be announced.","Foto © merlofotografia.com":"Photo © merlofotografia.com",
 "Residenze private · Via Pelio, Genova":"Private residences · Via Pelio, Genoa","Un nuovo capitolo a Genova":"A new chapter in Genoa","Pelio 6, residenze private tra le colline e il mare.":"Pelio 6, private residences between the hills and the sea.",
-"Esplora in 3D":"Explore in 3D","Scopri le residenze":"Discover the residences","Guarda la galleria":"View the gallery","Render indicativo":"Indicative render","Luce, pietra":"Light, stone","e giardini sospesi":"and hanging gardens","Pelio 6":"Pelio 6",
+"Esplora in 3D":"Explore in 3D","Scopri le residenze":"Discover the residences","Tocca un luogo per vederlo sulla mappa":"Tap a place to see it on the map","Guarda la galleria":"View the gallery","Render indicativo":"Indicative render","Luce, pietra":"Light, stone","e giardini sospesi":"and hanging gardens","Pelio 6":"Pelio 6",
 "Ogni residenza nasce dalla luce, dall’ardesia e dalla pietra di Genova, ed è pensata per crescere":"Every residence is shaped by the light, slate and stone of Genoa, and designed to grow","insieme a te":"with you",
 "Scegli la tua residenza":"Choose your residence","Ruota l’edificio, scegli un piano e scopri dove si affaccia ogni residenza e come cambia la luce durante il giorno.":"Rotate the building, choose a floor and see where each residence faces and how the light changes through the day.",
 "Locali":"Rooms","Tutti":"All","Vista":"View","Mare":"Sea","Città":"City","Colline":"Hills","Disponibilità":"Availability","Disponibili":"Available","Luce · ora del giorno":"Light · time of day","Modello 3D":"3D model","Vista iniziale":"Reset view","PT":"GF",
