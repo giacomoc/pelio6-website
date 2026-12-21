@@ -725,6 +725,30 @@ body{background:#fff}
 #residences .p6-stat__value{font-size:48px}
 #residences .stack>.caption{margin:0}
 @media (max-width:900px){#residences{padding-block:var(--space-15)}#residences .split{grid-template-columns:minmax(0,1fr);gap:var(--space-8)}#residences .p6-index__item{font-size:26px}#residences .p6-stat__value{font-size:40px}#residences .mat{padding:var(--space-4)}}
+
+/* agency band balance: smaller composition, larger text, both columns the same height */
+#plan .plan-grid{grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:var(--space-15);align-items:center}
+#plan .agency-art{max-width:480px;aspect-ratio:7/8}
+#plan .agency{gap:var(--space-8)}
+#plan .agency .lead{font-size:24px;line-height:1.45;max-width:600px}
+#plan .agency .body{font-size:17px;line-height:1.7;max-width:560px}
+#plan .agency-facts>div{padding:18px 0 16px}
+#plan .agency-facts dt{font-size:13px}
+#plan .agency-facts dd{font-size:18px}
+#plan .agency .p6-link{font-size:13px}
+@media (max-width:900px){#plan .plan-grid{grid-template-columns:minmax(0,1fr);gap:var(--space-10)}#plan .agency .lead{font-size:20px}#plan .agency .body{font-size:16px}#plan .agency-facts dd{font-size:16px}#plan .agency-art{max-width:440px}}
+
+/* the logo's white contour, carried across the site: a thin white line drawn just inside the edge */
+:root{--wl:rgba(255,255,255,.94);--wl-w:2px;--wl-gap:clamp(9px,1vw,14px)}
+.p6-nav .p6-btn,.p6-btn--solid,.p6-btn--rosso{position:relative}
+.p6-nav .p6-btn::after,.p6-btn--solid::after,.p6-btn--rosso::after{content:"";position:absolute;inset:3px;border:1.5px solid var(--wl);border-radius:inherit;pointer-events:none}
+.amen-pic{position:relative}
+.photo-band::before,.amen-pic::after,.slide .pic::after,.aa-photo::after,.aa-render::after{content:"";position:absolute;inset:var(--wl-gap);border:var(--wl-w) solid var(--wl);pointer-events:none;z-index:2}
+.photo-band::before{inset:clamp(14px,1.6vw,24px)}
+.aa-photo::after,.aa-render::after{inset:8px;border-width:1.5px}
+.pb-cap{top:calc(clamp(14px,1.6vw,24px) + 14px);right:calc(clamp(14px,1.6vw,24px) + 14px)}
+@media (max-width:768px){.pb-cap{top:auto;bottom:calc(clamp(14px,1.6vw,24px) + 12px)}}
+.pb-text{left:max(var(--gl),calc(clamp(14px,1.6vw,24px) + 20px));right:max(var(--gr),calc(clamp(14px,1.6vw,24px) + 20px))}
 </style>
 </head>
 <body>
