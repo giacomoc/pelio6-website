@@ -629,6 +629,102 @@ footer .flabel{color:var(--white-2)}
 .aa-logo{display:block;width:100%;max-height:72px;object-fit:contain}
 .aa-for{font:400 11px/1.4 var(--font-sans);letter-spacing:.24em;text-transform:uppercase;color:var(--rosso-genova)}
 @media (max-width:900px){.agency-art{max-width:520px;margin-inline:auto}}
+
+/* ===== Light variant (21 Dec): mostly white bands, neutral charcoal for the few dark ones, intense blue for actions. No green, no cream. ===== */
+:root{--ardesia:#17191c;--blu:#0b3bd6;--blu-deep:#082c9e;--blu-tint:#e9eefc;--soft:#f4f5f7;--mare:#17191c;--persiana:#17191c;--intonaco:#fff;--intonaco-deep:#f4f5f7;--focus-ring:var(--blu)}
+body{background:#fff}
+.b-ardesia{background:#17191c}
+.b-white{background:#fff;color:#17191c}
+.b-soft{background:var(--soft);color:#17191c}
+.lt{--white-2:#5b6066;--ink-muted:#5b6066;--line:#e3e5e9;--line-strong:#9aa0a8;color:#17191c}
+.progress{background:var(--blu)}
+/* type on light */
+.lt .eyebrow,.lt .flabel{color:var(--blu)}
+.lt .oro,.lt .rosso,.lt h2,.lt h3,.lt .headline,.lt .title,.lt .title-sm,.lt .lead,.lt .accent{color:#17191c}
+.lt .body,.lt .caption,.lt .muted{color:var(--white-2)}
+.lt .p6-link{color:var(--blu)}
+.lt .p6-link::after{background:var(--blu)}
+.lt :focus-visible{outline-color:var(--blu)}
+/* buttons: intense blue everywhere */
+.p6-btn--solid,.p6-btn--rosso,.p6-nav__end .p6-btn{background:var(--blu);border-color:var(--blu);color:#fff}
+.p6-btn--solid:hover,.p6-btn--rosso:hover,.p6-nav__end .p6-btn:hover{background:var(--blu-deep);border-color:var(--blu-deep);color:#fff}
+.lt .p6-btn--outline{color:var(--blu);border-color:var(--blu)}
+.lt .p6-btn--outline:hover{background:var(--blu);color:#fff}
+.on-dark .p6-btn--outline:hover,.p6-btn--outline.p6-dark:hover{background:var(--blu);border-color:var(--blu)}
+.pill[aria-pressed="true"],.floors3d .pill[aria-pressed="true"],.map-views .pill[aria-pressed="true"],.lang-sw button[aria-pressed="true"]{background:var(--blu);border-color:var(--blu);color:#fff}
+.lt .pill{color:#17191c;border-color:var(--line-strong)}
+.lt .pill[aria-pressed="true"]{color:#fff;border-color:var(--blu)}
+.map-dir{background:var(--blu);color:#fff}
+.round:hover{background:var(--blu);border-color:var(--blu)}
+.sun input{accent-color:var(--blu)}
+.avail-sw__track[aria-checked="true"]{background:var(--blu);border-color:var(--blu)}
+.on-dark .eyebrow,.pb-text .eyebrow{color:#fff}
+/* lists, stats, plan rows on light */
+.lt .p6-index__item,.lt .p6-index__item:hover,.lt .p6-index__item[aria-current="true"]{color:#17191c}
+.lt .p6-index__item[aria-current="true"] .p6-index__label{color:var(--blu)}
+.lt .p6-index__num,.lt .p6-index__meta{color:var(--white-2)}
+.lt .p6-stat__value{color:#17191c}
+.lt .p6-stat__label{color:var(--white-2)}
+.lt .p6-plan__label{color:#17191c}.lt .p6-plan__pct{color:var(--blu)}
+/* form on light */
+.lt .p6-field__label,.lt .consent{color:var(--white-2)}
+.lt .p6-field__input{color:#17191c;border-bottom-color:var(--line-strong)}
+.lt .p6-field__input:focus-visible{border-bottom-color:var(--blu);box-shadow:0 1px 0 0 var(--blu)}
+.lt .p6-field__hint,.lt .radios label,.lt .form-done{color:#17191c}
+.consent input,.radios input{accent-color:var(--blu)}
+/* location, residences, services, timeline on light */
+.lt .map-foot .caption{color:#fff}
+.lt .mat{background:#fff;border-color:var(--line)}
+.lt .mat .caption{color:var(--white-2)}
+.lt .amen-num{color:var(--white-2)}
+.lt .amen-txt .body,.lt .amen-list li{color:#17191c}
+.lt .amen-list li{border-color:var(--line)}
+.lt .tl-head .title,.lt .tl-what{color:#17191c}
+.lt .tl-head .caption,.lt .tl-desc,.lt .tl-gap,.lt .tl-when{color:var(--white-2);opacity:1}
+.tl-dot{background:#fff;border-color:var(--blu)}
+.tl-step:last-child .tl-dot,.tl-step:hover .tl-dot,#plan .tl-step:last-child .tl-dot,#plan .tl-step:hover .tl-dot{background:var(--blu)}
+#plan .tl-dot{border-color:var(--blu)}
+.tl-build{background:var(--blu)!important}
+#plan{--white-2:#5b6066;--ink-muted:#5b6066;--line:#e3e5e9}
+#plan .eyebrow{color:var(--blu)}#plan .p6-link{color:var(--blu)}
+#plan .agency-facts a{border-bottom-color:var(--blu)}
+.aa-frame{border-color:var(--blu)}
+.aa-render{outline-color:var(--soft)}
+.aa-for{color:var(--blu)}
+/* the arch beside the form keeps white marks over the render */
+.lt .arch .caption{color:#fff}
+
+/* partners */
+.partners-head{display:flex;justify-content:space-between;align-items:end;gap:var(--space-8);flex-wrap:wrap;margin-bottom:var(--space-15)}
+.partners-head .body{max-width:420px}
+.partners{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--line);border-left:1px solid var(--line)}
+.partners li{border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
+.partners a{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:var(--space-6);height:100%;padding:var(--space-10) var(--space-6) var(--space-8);text-decoration:none;color:inherit;transition:background-color .5s var(--ease-palazzo)}
+.partners a:hover{background:var(--blu-tint)}
+.partners a:focus-visible{outline:1px solid var(--blu);outline-offset:-4px}
+.pl{height:96px;width:100%;display:flex;align-items:center;justify-content:center}
+.pl img{max-width:min(220px,90%);max-height:84px;object-fit:contain;filter:grayscale(1);opacity:.85;transition:filter .5s var(--ease-palazzo),opacity .5s}
+.partners a:hover .pl img{filter:none;opacity:1}
+.pl-text{font:500 22px/1 var(--font-sans);letter-spacing:.28em;color:#17191c}
+.pr{font:300 13px/1.45 var(--font-sans);color:var(--white-2);text-align:center;max-width:220px}
+@media (hover:none){.pl img{filter:none;opacity:1}}
+@media (max-width:900px){.partners{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:480px){.partners a{padding:var(--space-8) var(--space-4) var(--space-6)}.pl{height:72px}.pl img{max-height:60px}.pl-text{font-size:16px;letter-spacing:.2em}}
+
+/* residences, compact: title on the left, plan and list side by side at equal height, small stats row */
+#residences{padding-block:var(--space-20)}
+#residences .res-title{margin:0 0 var(--space-10)}
+#residences .split{grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:var(--space-10);align-items:stretch}
+#residences .mat{display:flex;flex-direction:column;justify-content:center;gap:var(--space-4);margin:0;padding:var(--space-6) var(--space-8)}
+#residences .mat svg{width:100%;height:auto;max-height:420px}
+#residences .stack{gap:var(--space-5);justify-content:center}
+#residences .p6-index__item{padding:10px 0 8px;font-size:32px}
+#residences #typeText{margin:0}
+#residences .stats{gap:var(--space-10);width:100%;padding-top:var(--space-5);border-top:1px solid var(--line)}
+#residences .p6-stat{gap:6px}
+#residences .p6-stat__value{font-size:48px}
+#residences .stack>.caption{margin:0}
+@media (max-width:900px){#residences{padding-block:var(--space-15)}#residences .split{grid-template-columns:minmax(0,1fr);gap:var(--space-8)}#residences .p6-index__item{font-size:26px}#residences .p6-stat__value{font-size:40px}#residences .mat{padding:var(--space-4)}}
 </style>
 </head>
 <body>
@@ -664,7 +760,8 @@ footer .flabel{color:var(--white-2)}
     <li><a href="#view"><span class="numeral">05</span>Galleria</a></li>
     <li><a href="#services"><span class="numeral">06</span>Servizi</a></li>
     <li><a href="#plan"><span class="numeral">07</span>L’agenzia</a></li>
-    <li><a href="#inquire"><span class="numeral">08</span>Contatti</a></li>
+    <li><a href="#partners"><span class="numeral">08</span>Partner</a></li>
+    <li><a href="#inquire"><span class="numeral">09</span>Contatti</a></li>
   </ul>
   <aside>
     <svg class="logo oro" height="96" width="226" role="img" aria-label="Pelio 6"><use href="#lockup"/></svg>
@@ -707,7 +804,7 @@ footer .flabel{color:var(--white-2)}
 </section>
 
 <!-- STATEMENT · intonaco -->
-<section class="band b-mare on-dark statement" aria-label="Pelio 6">
+<section class="band b-white lt statement" aria-label="Pelio 6">
   <div class="inner stack">
     <p class="eyebrow" style="margin:0">Pelio&nbsp;6</p>
     <p class="headline">Ogni residenza nasce dalla luce, dall’ardesia e dalla pietra di Genova, ed è pensata per crescere <em class="accent">insieme a te</em>.</p>
@@ -781,7 +878,7 @@ footer .flabel{color:var(--white-2)}
 </section>
 
 <!-- LOCATION · intonaco -->
-<section class="band b-mare on-dark" id="location" aria-labelledby="h-loc">
+<section class="band b-white lt" id="location" aria-labelledby="h-loc">
   <div class="inner">
     <h2 id="h-loc" class="display-lg" style="margin-bottom:var(--space-15)">Posizione</h2>
     <div class="split" style="align-items:start">
@@ -812,9 +909,9 @@ footer .flabel{color:var(--white-2)}
 </section>
 
 <!-- RESIDENCES · intonaco-deep -->
-<section class="band b-persiana on-dark" id="residences" aria-labelledby="h-res">
+<section class="band b-soft lt" id="residences" aria-labelledby="h-res">
   <div class="inner">
-    <h2 id="h-res" class="display-lg rosso right" style="margin-bottom:var(--space-15)">Residenze</h2>
+    <h2 id="h-res" class="display-sm res-title">Residenze</h2>
     <div class="split">
       <figure class="mat">
         <svg id="plan2d" viewBox="0 0 400 300" role="img" aria-label="Planimetria schematica"></svg>
@@ -851,7 +948,7 @@ footer .flabel{color:var(--white-2)}
 </section>
 
 <!-- AMENITIES · intonaco -->
-<section class="band b-mare on-dark" id="services" aria-labelledby="h-serv">
+<section class="band b-white lt" id="services" aria-labelledby="h-serv">
   <div class="inner">
     <div class="serv-head">
       <div><p class="eyebrow">Per i residenti</p><h2 id="h-serv" class="display-sm">Servizi</h2></div>
@@ -880,7 +977,7 @@ footer .flabel{color:var(--white-2)}
 </section>
 
 <!-- AGENCY · white -->
-<section class="band b-bianco" id="plan" aria-labelledby="h-plan">
+<section class="band b-soft lt" id="plan" aria-labelledby="h-plan">
   <div class="inner">
     <div class="plan-head">
       <p class="eyebrow">Commercializzazione</p>
@@ -921,8 +1018,24 @@ footer .flabel{color:var(--white-2)}
   </div>
 </section>
 
+<!-- PARTNERS · white -->
+<section class="band b-white lt" id="partners" aria-labelledby="h-partners">
+  <div class="inner">
+    <div class="partners-head">
+      <div><p class="eyebrow">Partner</p><h2 id="h-partners" class="display-sm">I partner di Pelio&nbsp;6</h2></div>
+      <p class="body">Le aziende che accompagnano Pelio&nbsp;6, dalla vendita delle residenze alle finiture, agli spazi comuni e alla sicurezza.</p>
+    </div>
+    <ul class="partners">
+      <li><a href="https://www.boeroimmobiliare.it/" target="_blank" rel="noopener"><span class="pl"><img src="img/partner-boero.svg" alt="Boero Immobiliare" loading="lazy"></span><span class="pr">Vendita delle residenze</span></a></li>
+      <li><a href="https://www.lacertosus.com/" target="_blank" rel="noopener"><span class="pl"><span class="pl-text">LACERTOSUS</span></span><span class="pr">Attrezzature per il fitness center</span></a></li>
+      <li><a href="https://www.bernistore.it/" target="_blank" rel="noopener"><span class="pl"><img src="img/partner-berni.png" alt="Berni Store" loading="lazy"></span><span class="pr">Pavimenti, rivestimenti e arredo bagno</span></a></li>
+      <li><a href="https://www.stsitalia.com/" target="_blank" rel="noopener"><span class="pl"><img src="img/partner-sts.png" alt="STS Italia" loading="lazy"></span><span class="pr">Sicurezza, antincendio e controllo accessi</span></a></li>
+    </ul>
+  </div>
+</section>
+
 <!-- INQUIRE · intonaco -->
-<section class="band b-mare on-dark" id="inquire" aria-labelledby="h-inq">
+<section class="band b-soft lt" id="inquire" aria-labelledby="h-inq">
   <div class="inner inq-grid">
   <div class="form-wrap">
     <div>
@@ -1163,13 +1276,13 @@ g.addEventListener("mouseleave",()=>{delete g.dataset.h;paint()});
   const tl=document.getElementById("types"),tt=document.getElementById("typeText"),pc=document.getElementById("planCap"),p2=document.getElementById("plan2d");
   function drawPlan(t){
     p2.innerHTML="";
-    el("rect",{x:0,y:0,width:400,height:300,fill:C.ink},p2);
-    el("rect",{x:50,y:40,width:300,height:200,fill:"none",stroke:"#fff","stroke-width":3},p2);
-    t.split.forEach(([x],i)=>el("line",{x1:x,y1:40,x2:x,y2:i%2?240:160,stroke:"#fff","stroke-width":1.5},p2));
-    el("line",{x1:50,y1:160,x2:t.split[0][0],y2:160,stroke:"#fff","stroke-width":1.5},p2);
-    el("rect",{x:50,y:240,width:300,height:t.rooms>=4?40:22,fill:C.oro,opacity:.45},p2);
-    for(let i=0;i<6;i++)el("line",{x1:70+i*50,y1:40,x2:94+i*50,y2:40,stroke:C.ink,"stroke-width":3},p2);
-    el("path",{d:"M60 160 A28 28 0 0 1 88 132",fill:"none",stroke:C.lant,"stroke-width":1},p2);
+    el("rect",{x:0,y:0,width:400,height:300,fill:"#ffffff"},p2);
+    el("rect",{x:50,y:40,width:300,height:200,fill:"none",stroke:"#17191c","stroke-width":3},p2);
+    t.split.forEach(([x],i)=>el("line",{x1:x,y1:40,x2:x,y2:i%2?240:160,stroke:"#17191c","stroke-width":1.5},p2));
+    el("line",{x1:50,y1:160,x2:t.split[0][0],y2:160,stroke:"#17191c","stroke-width":1.5},p2);
+    el("rect",{x:50,y:240,width:300,height:t.rooms>=4?40:22,fill:"#0b3bd6",opacity:.18},p2);
+    for(let i=0;i<6;i++)el("line",{x1:70+i*50,y1:40,x2:94+i*50,y2:40,stroke:"#ffffff","stroke-width":3},p2);
+    el("path",{d:"M60 160 A28 28 0 0 1 88 132",fill:"none",stroke:"#0b3bd6","stroke-width":1},p2);
   }
   function setType(i){
     tl.querySelectorAll(".p6-index__item").forEach((b,j)=>{if(j===i)b.setAttribute("aria-current","true");else b.removeAttribute("aria-current")});
@@ -1266,7 +1379,7 @@ g.addEventListener("mouseleave",()=>{delete g.dataset.h;paint()});
 (function(){
   /* IT → EN dictionary. Keys are the Italian text with whitespace collapsed. Italian is always the landing language. */
   const D={
-"Commercializzazione":"Sales","per Pelio 6":"for Pelio 6","Ritratto in bianco e nero di un consulente di Boero Immobiliare, in abito scuro e gilet":"Black and white portrait of a Boero Immobiliare consultant in a dark suit and waistcoat","L’agenzia":"The agency","La vendita delle residenze di Pelio 6 è affidata a Boero Immobiliare, agenzia genovese attiva dal 2014.":"The sale of the Pelio 6 residences is handled by Boero Immobiliare, a Genoa agency active since 2014.","Consulenza e intermediazione per compravendite e locazioni a Genova e in Liguria, con un metodo fondato su trasparenza ed efficienza.":"Advice and brokerage for sales and rentals in Genoa and across Liguria, with an approach built on transparency and efficiency.","Sede":"Office","Visita il sito dell’agenzia":"Visit the agency’s website",
+"Commercializzazione":"Sales","Partner":"Partners","I partner di Pelio 6":"The Pelio 6 partners","Le aziende che accompagnano Pelio 6, dalla vendita delle residenze alle finiture, agli spazi comuni e alla sicurezza.":"The companies behind Pelio 6, from selling the residences to finishes, shared spaces and security.","Vendita delle residenze":"Sale of the residences","Attrezzature per il fitness center":"Fitness center equipment","Pavimenti, rivestimenti e arredo bagno":"Floors, tiles and bathroom furnishings","Sicurezza, antincendio e controllo accessi":"Security, fire protection and access control","per Pelio 6":"for Pelio 6","Ritratto in bianco e nero di un consulente di Boero Immobiliare, in abito scuro e gilet":"Black and white portrait of a Boero Immobiliare consultant in a dark suit and waistcoat","L’agenzia":"The agency","La vendita delle residenze di Pelio 6 è affidata a Boero Immobiliare, agenzia genovese attiva dal 2014.":"The sale of the Pelio 6 residences is handled by Boero Immobiliare, a Genoa agency active since 2014.","Consulenza e intermediazione per compravendite e locazioni a Genova e in Liguria, con un metodo fondato su trasparenza ed efficienza.":"Advice and brokerage for sales and rentals in Genoa and across Liguria, with an approach built on transparency and efficiency.","Sede":"Office","Visita il sito dell’agenzia":"Visit the agency’s website",
 "Menu":"Menu","Chiudi":"Close","Contatti":"Contact","Home":"Home","Esperienza 3D":"3D experience","Posizione":"Location","Residenze":"Residences","Galleria":"Gallery","Servizi":"Services","Piano dei pagamenti":"Payment plan",
 "Via Pelio, Genova":"Via Pelio, Genoa","Indirizzo e telefono dell’ufficio vendite in via di definizione.":"Sales office address and phone number to be announced.","Foto © merlofotografia.com":"Photo © merlofotografia.com",
 "Residenze private · Via Pelio, Genova":"Private residences · Via Pelio, Genoa","Un nuovo capitolo a Genova":"A new chapter in Genoa","Pelio 6, residenze private tra le colline e il mare.":"Pelio 6, private residences between the hills and the sea.",
