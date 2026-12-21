@@ -759,6 +759,13 @@ footer .cols{gap:var(--space-15);flex-wrap:wrap}
 footer .legal{max-width:none}
 @media (max-width:900px){footer .top{gap:var(--space-8)}footer .cols{gap:var(--space-8) var(--space-10)}}
 @media (max-width:600px){footer .top{flex-wrap:wrap}}
+
+/* language switch on phones and tablets: small pill, tap area kept large by an invisible margin */
+@media (max-width:1079px){
+  .lang-sw{padding:2px;gap:0}
+  .lang-sw button{position:relative;font-size:9.5px;letter-spacing:.14em;padding:6px 7px 6px 8.5px;min-height:0;min-width:0}
+  .lang-sw button::after{content:"";position:absolute;inset:-8px -3px}
+}
 </style>
 </head>
 <body>
