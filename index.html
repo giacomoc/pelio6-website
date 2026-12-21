@@ -749,6 +749,16 @@ body{background:#fff}
 .pb-cap{top:calc(clamp(14px,1.6vw,24px) + 14px);right:calc(clamp(14px,1.6vw,24px) + 14px)}
 @media (max-width:768px){.pb-cap{top:auto;bottom:calc(clamp(14px,1.6vw,24px) + 12px)}}
 .pb-text{left:max(var(--gl),calc(clamp(14px,1.6vw,24px) + 20px));right:max(var(--gr),calc(clamp(14px,1.6vw,24px) + 20px))}
+
+/* partners: five logos; footer: text sits right beside the logo */
+.partners{grid-template-columns:repeat(5,minmax(0,1fr))}
+@media (max-width:1100px){.partners{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:640px){.partners{grid-template-columns:repeat(2,minmax(0,1fr))}}
+footer .top{justify-content:flex-start;align-items:flex-end;gap:var(--space-15);flex-wrap:nowrap}
+footer .cols{gap:var(--space-15);flex-wrap:wrap}
+footer .legal{max-width:none}
+@media (max-width:900px){footer .top{gap:var(--space-8)}footer .cols{gap:var(--space-8) var(--space-10)}}
+@media (max-width:600px){footer .top{flex-wrap:wrap}}
 </style>
 </head>
 <body>
@@ -780,12 +790,11 @@ body{background:#fff}
     <li><a href="#top"><span class="numeral">01</span>Home</a></li>
     <li><a href="#explorer"><span class="numeral">02</span>Esperienza 3D</a></li>
     <li><a href="#location"><span class="numeral">03</span>Posizione</a></li>
-    <li><a href="#residences"><span class="numeral">04</span>Residenze</a></li>
-    <li><a href="#view"><span class="numeral">05</span>Galleria</a></li>
-    <li><a href="#services"><span class="numeral">06</span>Servizi</a></li>
-    <li><a href="#plan"><span class="numeral">07</span>L’agenzia</a></li>
-    <li><a href="#partners"><span class="numeral">08</span>Partner</a></li>
-    <li><a href="#inquire"><span class="numeral">09</span>Contatti</a></li>
+    <li><a href="#view"><span class="numeral">04</span>Galleria</a></li>
+    <li><a href="#services"><span class="numeral">05</span>Servizi</a></li>
+    <li><a href="#plan"><span class="numeral">06</span>L’agenzia</a></li>
+    <li><a href="#partners"><span class="numeral">07</span>Partner</a></li>
+    <li><a href="#inquire"><span class="numeral">08</span>Contatti</a></li>
   </ul>
   <aside>
     <svg class="logo oro" height="96" width="226" role="img" aria-label="Pelio 6"><use href="#lockup"/></svg>
@@ -807,7 +816,7 @@ body{background:#fff}
       <p class="lead">Pelio&nbsp;6, residenze private tra le colline e il mare.</p>
       <div class="hero-actions">
         <a class="p6-btn p6-btn--solid" href="#explorer"><span class="p6-roll"><span>Esplora in 3D</span><span aria-hidden="true">Esplora in 3D</span></span><svg class="p6-arrow"><use href="#arrow"/></svg></a>
-        <a class="p6-link" href="#residences">Scopri le residenze<svg class="p6-arrow"><use href="#arrow"/></svg></a>
+        <a class="p6-link" href="#view">Guarda la galleria<svg class="p6-arrow"><use href="#arrow"/></svg></a>
       </div>
     </div>
     <figure class="arch arch--logo">
@@ -933,29 +942,6 @@ body{background:#fff}
 </section>
 
 <!-- RESIDENCES · intonaco-deep -->
-<section class="band b-soft lt" id="residences" aria-labelledby="h-res">
-  <div class="inner">
-    <h2 id="h-res" class="display-sm res-title">Residenze</h2>
-    <div class="split">
-      <figure class="mat">
-        <svg id="plan2d" viewBox="0 0 400 300" role="img" aria-label="Planimetria schematica"></svg>
-        <figcaption class="caption"><span id="planCap">Bilocale · pianta schematica</span><span>Planimetrie in arrivo</span></figcaption>
-      </figure>
-      <div class="stack">
-        <ul class="p6-index p6-index--sm" id="types" style="width:100%"></ul>
-        <p class="body" id="typeText"></p>
-        <div class="stats">
-          <div class="p6-stat"><span class="p6-stat__value">00</span><span class="p6-stat__label">Residenze</span></div>
-          <div class="p6-stat"><span class="p6-stat__value">00</span><span class="p6-stat__label">Piani</span></div>
-          <div class="p6-stat"><span class="p6-stat__value">A</span><span class="p6-stat__label">Classe energetica obiettivo</span></div>
-        </div>
-        <p class="caption muted">I valori indicati come 00 sono da confermare.</p>
-        <a class="p6-link" href="#explorer">Scegli una residenza<svg class="p6-arrow"><use href="#arrow"/></svg></a>
-      </div>
-    </div>
-  </div>
-</section>
-
 <!-- VIEW FROM ABOVE · ardesia -->
 <section class="band b-ardesia on-dark" id="view" aria-labelledby="h-view">
   <div class="inner">
@@ -1047,9 +1033,10 @@ body{background:#fff}
   <div class="inner">
     <div class="partners-head">
       <div><p class="eyebrow">Partner</p><h2 id="h-partners" class="display-sm">I partner di Pelio&nbsp;6</h2></div>
-      <p class="body">Le aziende che accompagnano Pelio&nbsp;6, dalla vendita delle residenze alle finiture, agli spazi comuni e alla sicurezza.</p>
+      <p class="body">Le aziende che accompagnano Pelio&nbsp;6, dallo sviluppo dell’iniziativa alla vendita delle residenze, alle finiture, agli spazi comuni e alla sicurezza.</p>
     </div>
     <ul class="partners">
+      <li><a href="https://www.grm.estate/" target="_blank" rel="noopener"><span class="pl"><img src="img/partner-grm.svg" alt="GRM" loading="lazy"></span><span class="pr">Sviluppo immobiliare dell’iniziativa</span></a></li>
       <li><a href="https://www.boeroimmobiliare.it/" target="_blank" rel="noopener"><span class="pl"><img src="img/partner-boero.svg" alt="Boero Immobiliare" loading="lazy"></span><span class="pr">Vendita delle residenze</span></a></li>
       <li><a href="https://www.lacertosus.com/" target="_blank" rel="noopener"><span class="pl"><span class="pl-text">LACERTOSUS</span></span><span class="pr">Attrezzature per il fitness center</span></a></li>
       <li><a href="https://www.bernistore.it/" target="_blank" rel="noopener"><span class="pl"><img src="img/partner-berni.png" alt="Berni Store" loading="lazy"></span><span class="pr">Pavimenti, rivestimenti e arredo bagno</span></a></li>
@@ -1092,13 +1079,15 @@ body{background:#fff}
     <div class="top">
       <svg class="logo footer-mark" viewBox="0 0 560 900" height="190" width="118" role="img" aria-label="Pelio 6"><use href="#pelio-arch-mark"/></svg>
       <div class="cols">
-        <div><p class="flabel">Esplora</p><ul><li><a href="#explorer">Esperienza 3D</a></li><li><a href="#location">Posizione</a></li><li><a href="#residences">Residenze</a></li><li><a href="#services">Servizi</a></li><li><a href="#plan">L’agenzia</a></li></ul></div>
+        <div><p class="flabel">Esplora</p><ul><li><a href="#explorer">Esperienza 3D</a></li><li><a href="#location">Posizione</a></li><li><a href="#services">Servizi</a></li><li><a href="#plan">L’agenzia</a></li></ul></div>
         <div><p class="flabel">Contatti</p><ul><li>Via Pelio, Genova</li><li>Telefono da confermare</li><li>Email da confermare</li><li><a href="#inquire">Richiedi informazioni</a></li></ul></div>
+        <div><p class="flabel">Sviluppo</p><ul><li>Un’iniziativa di</li><li><a href="https://www.grm.estate/" target="_blank" rel="noopener">GRM · grm.estate</a></li><li>Piazza Santo Stefano 6, Milano</li></ul></div>
       </div>
     </div>
     <div class="legal caption">
       <p>Render, illustrazioni, modello 3D e dati hanno valore indicativo e non contrattuale. Distribuzioni, superfici, finiture e prezzi possono variare durante la progettazione e l’iter autorizzativo.</p>
-      <p>© 2026 Pelio&nbsp;6. Tutti i diritti riservati. Informativa privacy.</p>
+      <p>Sito e contenuti sono di proprietà di GRM.</p>
+      <p>© 2026 GRM · Milano · P.IVA 14703540964. Tutti i diritti riservati. Informativa privacy.</p>
     </div>
   </div>
 </footer>
@@ -1290,36 +1279,6 @@ g.addEventListener("mouseleave",()=>{delete g.dataset.h;paint()});
   });
   setPlace(0);
 
-  /* residences index drives the matted floor plan */
-  const types=[
-    {n:"Bilocale",d:"Soggiorno con cucina, una camera, un bagno e un balcone.",split:[[200]],rooms:2},
-    {n:"Trilocale",d:"Due camere, due bagni e una loggia rivolta alla luce.",split:[[170],[260]],rooms:3},
-    {n:"Quadrilocale",d:"Tre camere, doppia esposizione e un ampio terrazzo.",split:[[150],[230],[300]],rooms:4},
-    {n:"Attico",d:"L’ultimo piano, con terrazza in copertura rivolta al mare dove il progetto lo consente.",split:[[140],[220],[290]],rooms:5}
-  ];
-  const tl=document.getElementById("types"),tt=document.getElementById("typeText"),pc=document.getElementById("planCap"),p2=document.getElementById("plan2d");
-  function drawPlan(t){
-    p2.innerHTML="";
-    el("rect",{x:0,y:0,width:400,height:300,fill:"#ffffff"},p2);
-    el("rect",{x:50,y:40,width:300,height:200,fill:"none",stroke:"#17191c","stroke-width":3},p2);
-    t.split.forEach(([x],i)=>el("line",{x1:x,y1:40,x2:x,y2:i%2?240:160,stroke:"#17191c","stroke-width":1.5},p2));
-    el("line",{x1:50,y1:160,x2:t.split[0][0],y2:160,stroke:"#17191c","stroke-width":1.5},p2);
-    el("rect",{x:50,y:240,width:300,height:t.rooms>=4?40:22,fill:"#0b3bd6",opacity:.18},p2);
-    for(let i=0;i<6;i++)el("line",{x1:70+i*50,y1:40,x2:94+i*50,y2:40,stroke:"#ffffff","stroke-width":3},p2);
-    el("path",{d:"M60 160 A28 28 0 0 1 88 132",fill:"none",stroke:"#0b3bd6","stroke-width":1},p2);
-  }
-  function setType(i){
-    tl.querySelectorAll(".p6-index__item").forEach((b,j)=>{if(j===i)b.setAttribute("aria-current","true");else b.removeAttribute("aria-current")});
-    tt.textContent=types[i].d+" Superficie da confermare.";pc.textContent=`${types[i].n} · pianta schematica`;drawPlan(types[i]);
-  }
-  types.forEach((t,i)=>{
-    const li=document.createElement("li");
-    li.innerHTML=`<button type="button" class="p6-index__item"><span class="p6-index__num" aria-hidden="true">${String(i+1).padStart(2,"0")}</span><span class="p6-index__label">${t.n}</span><span class="p6-index__meta">00 m²</span></button>`;
-    const b=li.firstChild;b.addEventListener("click",()=>setType(i));b.addEventListener("mouseenter",()=>setType(i));b.addEventListener("focus",()=>setType(i));
-    tl.appendChild(li);
-  });
-  setType(0);
-
   /* gallery carousel with renders */
   const views2=[
     ["pelio6-r2-fronte","Dall’alto","Cinque piani in pietra chiara e il tetto giardino",1418,1109],
@@ -1403,11 +1362,11 @@ g.addEventListener("mouseleave",()=>{delete g.dataset.h;paint()});
 (function(){
   /* IT → EN dictionary. Keys are the Italian text with whitespace collapsed. Italian is always the landing language. */
   const D={
-"Commercializzazione":"Sales","Partner":"Partners","I partner di Pelio 6":"The Pelio 6 partners","Le aziende che accompagnano Pelio 6, dalla vendita delle residenze alle finiture, agli spazi comuni e alla sicurezza.":"The companies behind Pelio 6, from selling the residences to finishes, shared spaces and security.","Vendita delle residenze":"Sale of the residences","Attrezzature per il fitness center":"Fitness center equipment","Pavimenti, rivestimenti e arredo bagno":"Floors, tiles and bathroom furnishings","Sicurezza, antincendio e controllo accessi":"Security, fire protection and access control","per Pelio 6":"for Pelio 6","Ritratto in bianco e nero di un consulente di Boero Immobiliare, in abito scuro e gilet":"Black and white portrait of a Boero Immobiliare consultant in a dark suit and waistcoat","L’agenzia":"The agency","La vendita delle residenze di Pelio 6 è affidata a Boero Immobiliare, agenzia genovese attiva dal 2014.":"The sale of the Pelio 6 residences is handled by Boero Immobiliare, a Genoa agency active since 2014.","Consulenza e intermediazione per compravendite e locazioni a Genova e in Liguria, con un metodo fondato su trasparenza ed efficienza.":"Advice and brokerage for sales and rentals in Genoa and across Liguria, with an approach built on transparency and efficiency.","Sede":"Office","Visita il sito dell’agenzia":"Visit the agency’s website",
+"Commercializzazione":"Sales","Partner":"Partners","I partner di Pelio 6":"The Pelio 6 partners","Le aziende che accompagnano Pelio 6, dallo sviluppo dell’iniziativa alla vendita delle residenze, alle finiture, agli spazi comuni e alla sicurezza.":"The companies behind Pelio 6, from developing the project to selling the residences, finishes, shared spaces and security.","Sviluppo immobiliare dell’iniziativa":"Developer of the project","Sviluppo":"Development","Un’iniziativa di":"A project by","Piazza Santo Stefano 6, Milano":"Piazza Santo Stefano 6, Milan","© 2026 GRM · Milano · P.IVA 14703540964. Tutti i diritti riservati. Informativa privacy.":"© 2026 GRM · Milan · VAT 14703540964. All rights reserved. Privacy policy.","Sito e contenuti sono di proprietà di GRM.":"The website and its content are owned by GRM.","Vendita delle residenze":"Sale of the residences","Attrezzature per il fitness center":"Fitness center equipment","Pavimenti, rivestimenti e arredo bagno":"Floors, tiles and bathroom furnishings","Sicurezza, antincendio e controllo accessi":"Security, fire protection and access control","per Pelio 6":"for Pelio 6","Ritratto in bianco e nero di un consulente di Boero Immobiliare, in abito scuro e gilet":"Black and white portrait of a Boero Immobiliare consultant in a dark suit and waistcoat","L’agenzia":"The agency","La vendita delle residenze di Pelio 6 è affidata a Boero Immobiliare, agenzia genovese attiva dal 2014.":"The sale of the Pelio 6 residences is handled by Boero Immobiliare, a Genoa agency active since 2014.","Consulenza e intermediazione per compravendite e locazioni a Genova e in Liguria, con un metodo fondato su trasparenza ed efficienza.":"Advice and brokerage for sales and rentals in Genoa and across Liguria, with an approach built on transparency and efficiency.","Sede":"Office","Visita il sito dell’agenzia":"Visit the agency’s website",
 "Menu":"Menu","Chiudi":"Close","Contatti":"Contact","Home":"Home","Esperienza 3D":"3D experience","Posizione":"Location","Residenze":"Residences","Galleria":"Gallery","Servizi":"Services","Piano dei pagamenti":"Payment plan",
 "Via Pelio, Genova":"Via Pelio, Genoa","Indirizzo e telefono dell’ufficio vendite in via di definizione.":"Sales office address and phone number to be announced.","Foto © merlofotografia.com":"Photo © merlofotografia.com",
 "Residenze private · Via Pelio, Genova":"Private residences · Via Pelio, Genoa","Un nuovo capitolo a Genova":"A new chapter in Genoa","Pelio 6, residenze private tra le colline e il mare.":"Pelio 6, private residences between the hills and the sea.",
-"Esplora in 3D":"Explore in 3D","Scopri le residenze":"Discover the residences","Render indicativo":"Indicative render","Luce, pietra":"Light, stone","e giardini sospesi":"and hanging gardens","Pelio 6":"Pelio 6",
+"Esplora in 3D":"Explore in 3D","Scopri le residenze":"Discover the residences","Guarda la galleria":"View the gallery","Render indicativo":"Indicative render","Luce, pietra":"Light, stone","e giardini sospesi":"and hanging gardens","Pelio 6":"Pelio 6",
 "Ogni residenza nasce dalla luce, dall’ardesia e dalla pietra di Genova, ed è pensata per crescere":"Every residence is shaped by the light, slate and stone of Genoa, and designed to grow","insieme a te":"with you",
 "Scegli la tua residenza":"Choose your residence","Ruota l’edificio, scegli un piano e scopri dove si affaccia ogni residenza e come cambia la luce durante il giorno.":"Rotate the building, choose a floor and see where each residence faces and how the light changes through the day.",
 "Locali":"Rooms","Tutti":"All","Vista":"View","Mare":"Sea","Città":"City","Colline":"Hills","Disponibilità":"Availability","Disponibili":"Available","Luce · ora del giorno":"Light · time of day","Modello 3D":"3D model","Vista iniziale":"Reset view","PT":"GF",
