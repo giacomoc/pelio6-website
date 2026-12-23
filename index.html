@@ -269,15 +269,19 @@ td .p6-link{padding:4px 0 8px}
 .loc-panel .pin:focus-visible circle:first-child{stroke:var(--lanterna);stroke-width:1}
 .loc-panel svg text{pointer-events:none}
 .loc-note{margin-top:var(--space-4)}
-@media (max-width:768px){#places .p6-index__item{flex-wrap:wrap;row-gap:6px}#places .p6-index__meta{flex-basis:100%;margin-left:calc(2.4em*11/11 + 26px + var(--space-6) - 26px)}}
-/* desktop: eyebrow + list take exactly the map's height (map is 4:5 of an equal column) */
-@media (min-width:901px){
-  #location .split>div:first-child{container-type:inline-size}
-  #places{height:calc(125cqi - 42px);display:grid;grid-auto-rows:minmax(0,1fr)}
-  #places>li{display:flex}
-  #places .p6-index__item{flex-wrap:wrap;align-content:center;row-gap:4px;padding:4px 0;font-size:min(6cqi,36px)}
-  #places .p6-index__num{transform:translateY(-.5em)}
-  #places .p6-index__meta{flex-basis:100%;margin-left:calc(2.4em + var(--space-6))}
+@media (max-width:768px){.loc-list .p6-index__item{flex-wrap:wrap;row-gap:6px}.loc-list .p6-index__meta{flex-basis:100%;margin-left:calc(2.4em*11/11 + 26px + var(--space-6) - 26px)}}
+/* desktop: places | map | services; each list takes exactly the map's height (map is 4:5 of an equal column) */
+@media (min-width:1101px){
+  #location .loc-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--space-10);align-items:start}
+  .loc-col{container-type:inline-size}
+  .loc-list{height:calc(125cqi - 42px);display:grid;grid-auto-rows:minmax(0,1fr)}
+  .loc-list>li{display:flex}
+  .loc-list .p6-index__item{flex-wrap:wrap;align-content:center;row-gap:3px;padding:3px 0;font-size:min(6.6cqi,34px)}
+  .loc-list .p6-index__num{transform:translateY(-.5em)}
+  .loc-list .p6-index__meta{flex-basis:100%;margin-left:calc(2.4em + var(--space-6))}
+  .loc-list--services .p6-index__item{font-size:min(6cqi,30px)}
+  
+  #placeText{margin-top:var(--space-6)}
 }
 .loc-panel{background:#e9e5dc}
 .gmap{position:absolute;inset:0;width:100%;height:100%;border:0;pointer-events:none;filter:saturate(.55) contrast(.96) brightness(1.02)}
@@ -769,18 +773,32 @@ footer .legal{max-width:none}
 
 /* Posizione on phones and tablets: the map comes first and stays pinned under the nav while the list scrolls under it */
 .p6-index__desc,.loc-hint{display:none}
-@media (max-width:900px){
-  #location .split{display:flex;flex-direction:column;gap:var(--space-6)}
+@media (max-width:1100px){
+  #location .loc-grid{display:flex;flex-direction:column;gap:var(--space-8)}
+  .loc-mid{display:contents}
+  .loc-note{order:9;margin-top:0}
   #location .loc-panel{order:-1;position:sticky;top:calc(84px + env(safe-area-inset-top,0px));z-index:3;align-self:center;width:min(100%,calc((100svh - 84px) * .56 * .8));box-shadow:0 0 0 100vmax #fff;clip-path:inset(0 -100vmax 0 -100vmax)}
   #location .loc-panel::after{content:"";position:absolute;inset:auto 0 0 0;height:1px;background:var(--line)}
   #location h2{margin-bottom:var(--space-8)!important}
   .loc-hint{display:block;margin:-8px 0 var(--space-4)}
-  #places .p6-index__item{font-size:26px;padding:12px 0 10px}
-  #places .p6-index__desc{font:300 14px/1.5 var(--font-sans);letter-spacing:0;text-transform:none;color:var(--ink-muted);flex-basis:100%;margin:6px 0 2px 51px}
-  #places .p6-index__item[aria-current="true"] .p6-index__desc{display:block}
+  .loc-list .p6-index__item{font-size:26px;padding:12px 0 10px}
+  .loc-list .p6-index__desc{font:300 14px/1.5 var(--font-sans);letter-spacing:0;text-transform:none;color:var(--ink-muted);flex-basis:100%;margin:6px 0 2px 51px}
+  .loc-list .p6-index__item[aria-current="true"] .p6-index__desc{display:block}
   #placeText{display:none}
   .map-foot .caption{display:none}
 }
+
+/* Posizione: intro under the title; on desktop the places column mirrors the services column around the map */
+#location .loc-title{margin:0 0 var(--space-6)}
+#location .loc-intro{max-width:780px;margin:0 0 var(--space-15);color:var(--ink-muted);font-size:21px;line-height:1.55}
+@media (min-width:1101px){
+  .loc-col--mirror .eyebrow{flex-direction:row-reverse}
+  .loc-col--mirror .p6-index__item{flex-direction:row-reverse;text-align:right}
+  .loc-col--mirror .p6-index__meta{margin-left:0;margin-right:calc(2.4em + var(--space-6));text-align:right}
+  .loc-col--mirror .p6-index__num{text-align:right}
+  .loc-col--mirror .p6-index__item:hover .p6-index__label{transform:translateX(-8px)}
+}
+@media (max-width:1100px){#location .loc-intro{margin-bottom:var(--space-8);font-size:17px;line-height:1.6}#location h2.loc-title{margin-bottom:var(--space-5)!important}}
 </style>
 </head>
 <body>
@@ -935,21 +953,28 @@ footer .legal{max-width:none}
 <!-- LOCATION · intonaco -->
 <section class="band b-white lt" id="location" aria-labelledby="h-loc">
   <div class="inner">
-    <h2 id="h-loc" class="display-lg" style="margin-bottom:var(--space-15)">Posizione</h2>
-    <div class="split" style="align-items:start">
-      <div>
+    <h2 id="h-loc" class="display-lg loc-title">Posizione</h2>
+    <p class="lead loc-intro">Sturla è un quartiere residenziale del Levante genovese, tra Albaro e Quarto, dove il torrente Sturla arriva al mare. La stazione, i negozi di Via Sturla, le scuole e la spiaggia sono a pochi passi da casa. Boccadasse e Corso Italia si raggiungono a piedi, il centro città in circa un quarto d’ora d’auto.</p>
+    <div class="split loc-grid">
+      <div class="loc-col loc-col--mirror">
         <p class="eyebrow">Nei dintorni</p>
         <p class="caption muted loc-hint">Tocca un luogo per vederlo sulla mappa</p>
-        <ul class="p6-index" id="places"></ul>
-        <p class="body muted" style="margin-top:var(--space-8)" id="placeText"></p>
+        <ul class="p6-index loc-list" id="places"></ul>
+      </div>
+      <div class="loc-mid">
+        <figure class="loc-panel" aria-label="Mappa di Sturla e Genova con i luoghi e i servizi vicini">
+          <iframe class="gmap" id="gmap" title="Google Maps" tabindex="-1" aria-hidden="true" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+          <svg id="map" viewBox="0 0 400 500"></svg>
+          <div class="pills map-views" role="group" aria-label="Scala della mappa"><button type="button" class="pill" data-view="q" aria-pressed="true">Quartiere</button><button type="button" class="pill" data-view="c" aria-pressed="false">Città</button></div>
+          <figcaption class="map-foot"><span class="caption" id="mapCap">Mappa</span><a class="map-dir" id="mapDir" href="https://www.google.com/maps" target="_blank" rel="noopener">Percorso su Google Maps <span aria-hidden="true">↗</span></a></figcaption>
+        </figure>
+        <p class="body muted" id="placeText"></p>
         <p class="caption muted loc-note">Distanze in linea d’aria da Via Pelio, Sturla; tempi stimati su percorso stradale.</p>
       </div>
-      <figure class="loc-panel" aria-label="Mappa di Sturla e Genova con i luoghi vicini">
-        <iframe class="gmap" id="gmap" title="Google Maps" tabindex="-1" aria-hidden="true" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
-        <svg id="map" viewBox="0 0 400 500"></svg>
-        <div class="pills map-views" role="group" aria-label="Scala della mappa"><button type="button" class="pill" data-view="q" aria-pressed="true">Quartiere</button><button type="button" class="pill" data-view="c" aria-pressed="false">Città</button></div>
-        <figcaption class="map-foot"><span class="caption" id="mapCap">Mappa</span><a class="map-dir" id="mapDir" href="https://www.google.com/maps" target="_blank" rel="noopener">Percorso su Google Maps <span aria-hidden="true">↗</span></a></figcaption>
-      </figure>
+      <div class="loc-col">
+        <p class="eyebrow">Servizi vicini</p>
+        <ul class="p6-index loc-list loc-list--services" id="services"></ul>
+      </div>
     </div>
   </div>
 </section>
@@ -1214,24 +1239,36 @@ g.addEventListener("mouseleave",()=>{delete g.dataset.h;paint()});
   /* location: real coordinates, distances computed in the page (haversine), map drives and is driven by the list */
   const SITE={lat:44.3975,lng:8.9795};// Via Pelio, Sturla (16147) - approximate, refine with the civic number
   const places=[
-    {n:"Stazione di Sturla",d:"Treni regionali verso Brignole, Nervi e la Riviera di Levante.",lat:44.3963,lng:8.9772,mode:"walk"},
-    {n:"Spiaggia di Sturla",d:"La spiaggia alla foce del torrente, con stabilimenti e passeggiata a mare.",lat:44.3945,lng:8.9788,mode:"walk"},
-    {n:"Boccadasse",d:"Il borgo marinaro dei pescatori, in fondo a Corso Italia.",lat:44.3913,lng:8.9724,mode:"walk"},
-    {n:"Passeggiata di Nervi",d:"Due chilometri di passeggiata sugli scogli, tra i parchi e il mare.",lat:44.3812,lng:9.0368,mode:"car"},
-    {n:"Stazione Brignole",d:"Stazione principale del Levante, con Frecce e Intercity.",lat:44.4066,lng:8.9466,mode:"car"},
-    {n:"Piazza De Ferrari",d:"Il cuore della città, con il Teatro Carlo Felice e Palazzo Ducale.",lat:44.4071,lng:8.9339,mode:"car"},
-    {n:"Porto Antico",d:"Il porto storico, l’Acquario e la passeggiata sul mare.",lat:44.4100,lng:8.9265,mode:"car"},
-    {n:"Aeroporto",d:"Aeroporto Cristoforo Colombo di Genova.",lat:44.4133,lng:8.8375,mode:"car"}
+    {n:"Spiaggia di Sturla",d:"La spiaggia alla foce del torrente, con stabilimenti e passeggiata a mare.",lat:44.3945,lng:8.9788,mode:"walk",g:"p"},
+    {n:"Boccadasse",d:"Il borgo marinaro dei pescatori, in fondo a Corso Italia.",lat:44.3913,lng:8.9724,mode:"walk",g:"p"},
+    {n:"Passeggiata di Nervi",d:"Due chilometri di passeggiata sugli scogli, tra i parchi e il mare.",lat:44.3812,lng:9.0368,mode:"car",g:"p"},
+    {n:"Stazione Brignole",d:"Stazione principale del Levante, con Frecce e Intercity.",lat:44.4066,lng:8.9466,mode:"car",g:"p"},
+    {n:"Piazza De Ferrari",d:"Il cuore della città, con il Teatro Carlo Felice e Palazzo Ducale.",lat:44.4071,lng:8.9339,mode:"car",g:"p"},
+    {n:"Porto Antico",d:"Il porto storico, l’Acquario e la passeggiata sul mare.",lat:44.4100,lng:8.9265,mode:"car",g:"p"},
+    {n:"Aeroporto",d:"Aeroporto Cristoforo Colombo di Genova.",lat:44.4133,lng:8.8375,mode:"car",g:"p"}
   ];
+  /* everyday services near the site: names and positions from Overture Maps (release 2026-12-16) */
+  const services=[
+    {k:"Supermercato",n:"Basko",d:"La spesa di tutti i giorni in Via Sturla.",lat:44.39762,lng:8.98065,mode:"walk",g:"s"},
+    {k:"Stazione",n:"Genova Sturla",d:"Treni regionali verso Brignole, Nervi e la Riviera di Levante.",lat:44.39782,lng:8.98142,mode:"walk",g:"s"},
+    {k:"Liceo",n:"Martin Luther King",d:"Liceo scientifico e classico statale in Via Sturla.",lat:44.39592,lng:8.98065,mode:"walk",g:"s"},
+    {k:"Palestra",n:"Gymnotecnica",d:"Palestra in Via San Pio X.",lat:44.39864,lng:8.97686,mode:"walk",g:"s"},
+    {k:"Ufficio postale",n:"Poste Italiane",d:"Ufficio postale Genova 16 in Via Angelo Orsini.",lat:44.39591,lng:8.97610,mode:"walk",g:"s"},
+    {k:"Farmacia",n:"Farmacia Sturla",d:"Farmacia in Via dei Mille.",lat:44.39321,lng:8.98336,mode:"walk",g:"s"},
+    {k:"Scuola primaria",n:"Govi",d:"Scuola primaria Govi e scuola dell’infanzia Cavallotti, in Via Felice Cavallotti.",lat:44.39217,lng:8.97445,mode:"walk",g:"s"},
+    {k:"Ospedale pediatrico",n:"Istituto Gaslini",d:"L’ospedale pediatrico di Genova, a Quarto.",lat:44.39153,lng:8.98837,mode:"walk",g:"s"},
+    {k:"Ospedale",n:"San Martino",d:"Il Policlinico San Martino, l’ospedale principale della città, con pronto soccorso.",lat:44.4074,lng:8.9700,mode:"car",g:"s"}
+  ];
+  places.push(...services);
   const hav=(a,b)=>{const R=6371000,r=Math.PI/180,dl=(b.lat-a.lat)*r,dg=(b.lng-a.lng)*r;const h=Math.sin(dl/2)**2+Math.cos(a.lat*r)*Math.cos(b.lat*r)*Math.sin(dg/2)**2;return 2*R*Math.asin(Math.sqrt(h))};
   const fmtD=m=>m<1000?`${Math.round(m/10)*10} m`:`${(m/1000).toFixed(1).replace(".",",")} km`;
   places.forEach(p=>{p.m=hav(SITE,p);
     // walking: street distance ~1.3x straight line at 80 m/min; car: ~1.4x at ~25 km/h in town, ~42 km/h when the trip uses the motorway
     p.t=p.mode==="walk"?Math.max(1,Math.round(p.m*1.3/80)):Math.max(3,Math.round(p.m*1.4/(p.m>8000?700:416)));
-    p.meta=`${fmtD(p.m)} · ${p.t} min ${p.mode==="walk"?"a piedi":"in auto"}`});
+    p.dm=`${fmtD(p.m)} · ${p.t} min ${p.mode==="walk"?"a piedi":"in auto"}`;p.meta=p.g==="s"?`${p.n} · ${fmtD(p.m)}`:p.dm;p.lbl=p.g==="s"?p.k:p.n;p.cap=p.g==="s"?`${p.k} · ${p.n} · ${p.dm}`:`${p.n} · ${p.dm}`});
   /* real Google Maps underneath (keyless embed, not interactive itself); pins are drawn on top in the same Web Mercator projection */
   let view="q";
-  const pl=document.getElementById("places"),pt=document.getElementById("placeText"),mc=document.getElementById("mapCap");
+  const pl=document.getElementById("places"),sl=document.getElementById("services"),pt=document.getElementById("placeText"),mc=document.getElementById("mapCap");
   const map=document.getElementById("map"),gmap=document.getElementById("gmap"),dirA=document.getElementById("mapDir");
   const mx=lng=>(lng+180)/360,my=lat=>{const t=Math.sin(lat*Math.PI/180);return .5-Math.log((1+t)/(1-t))/(4*Math.PI)};
   const unx=x=>x*360-180,uny=y=>Math.atan(Math.sinh(Math.PI*(1-2*y)))*180/Math.PI;
@@ -1257,7 +1294,7 @@ g.addEventListener("mouseleave",()=>{delete g.dataset.h;paint()});
   const pins=places.map((p,i)=>{
     const g=el("g",{class:"pin",tabindex:"0",role:"button","aria-label":`${p.n}, ${p.meta}`},map);
     el("circle",{r:20,fill:"transparent"},g);
-    const dot=el("circle",{r:5,fill:C.ink,stroke:"#fffdf8","stroke-width":2},g);
+    const dot=el("circle",{r:5,fill:p.g==="s"?"#fffdf8":C.ink,stroke:p.g==="s"?C.ink:"#fffdf8","stroke-width":2},g);
     const lab=el("text",{y:-12,"text-anchor":"middle",fill:"#fff","font-family":"Work Sans, sans-serif","font-size":10.5,"font-weight":500,"letter-spacing":"1.2"},g);lab.textContent=p.n.toUpperCase();
     const act=()=>setPlace(i,true);
     g.addEventListener("click",act);g.addEventListener("mouseenter",act);g.addEventListener("focus",act);
@@ -1277,7 +1314,7 @@ g.addEventListener("mouseleave",()=>{delete g.dataset.h;paint()});
     const [hx,hy]=proj(SITE);[ring,hdot].forEach(c=>{c.setAttribute("cx",hx);c.setAttribute("cy",hy)});hl.setAttribute("text-anchor","middle");hl.setAttribute("x",hx);hl.setAttribute("y",hy-26);
     places.forEach((p,i)=>{const [x,y]=proj(p),inView=x>-10&&x<410&&y>-10&&y<510&&!(view==="c"&&p.m<1500);const P=pins[i];P.g.firstChild.setAttribute("r",view==="q"?20:12);
       P.g.setAttribute("transform",`translate(${x.toFixed(1)} ${y.toFixed(1)})`);P.g.style.display=inView?"":"none";
-      const on=i===cur;P.dot.setAttribute("r",on?7:5);P.dot.setAttribute("fill",on?C.rosso:C.ink);P.g.style.opacity=on?1:.85;
+      const on=i===cur;P.dot.setAttribute("r",on?7:5);P.dot.setAttribute("fill",on?C.rosso:(p.g==="s"?"#fffdf8":C.ink));P.g.style.opacity=on?1:.85;
       P.lab.style.display=on?"":"none";P.lab.setAttribute("y",y<hy?-16:26);
       P.lab.setAttribute("fill","#fff");
       P.lab.setAttribute("text-anchor",x<90?"start":x>310?"end":"middle");P.lab.setAttribute("x",x<90?-6:x>310?6:0);
@@ -1288,17 +1325,18 @@ g.addEventListener("mouseleave",()=>{delete g.dataset.h;paint()});
   document.addEventListener("p6:lang",e=>{glang=e.detail;draw()});
   function setPlace(i,fromMap){
     cur=i;const p=places[i];
-    pl.querySelectorAll(".p6-index__item").forEach((b,j)=>{if(j===i)b.setAttribute("aria-current","true");else b.removeAttribute("aria-current")});
+    btns.forEach((b,j)=>{if(j===i)b.setAttribute("aria-current","true");else b.removeAttribute("aria-current")});
     if(p.m>=1500)view="c";
     if(!fromMap&&view==="c"&&p.m<1500)view="q";
-    pt.textContent=p.d;mc.textContent=`${p.n} · ${p.meta}`;
+    pt.textContent=p.d;mc.textContent=p.cap;
     draw();
   }
+  const btns=[],cnt={p:0,s:0};
   places.forEach((p,i)=>{
-    const li=document.createElement("li");
-    li.innerHTML=`<button type="button" class="p6-index__item"><span class="p6-index__num" aria-hidden="true">${String(i+1).padStart(2,"0")}</span><span class="p6-index__label">${p.n}</span><span class="p6-index__meta">${p.meta}</span><span class="p6-index__desc">${p.d}</span></button>`;
+    const li=document.createElement("li");const nn=++cnt[p.g];
+    li.innerHTML=`<button type="button" class="p6-index__item"><span class="p6-index__num" aria-hidden="true">${String(nn).padStart(2,"0")}</span><span class="p6-index__label">${p.lbl}</span><span class="p6-index__meta">${p.meta}</span><span class="p6-index__desc">${p.d}</span></button>`;
     const b=li.firstChild;b.addEventListener("click",()=>setPlace(i));b.addEventListener("mouseenter",()=>setPlace(i));b.addEventListener("focus",()=>setPlace(i));
-    pl.appendChild(li);
+    btns.push(b);(p.g==="s"?sl:pl).appendChild(li);
   });
   setPlace(0);
 
@@ -1395,7 +1433,7 @@ g.addEventListener("mouseleave",()=>{delete g.dataset.h;paint()});
 "Locali":"Rooms","Tutti":"All","Vista":"View","Mare":"Sea","Città":"City","Colline":"Hills","Disponibilità":"Availability","Disponibili":"Available","Luce · ora del giorno":"Light · time of day","Modello 3D":"3D model","Vista iniziale":"Reset view","PT":"GF",
 "Tutti i piani · seleziona un piano":"All floors · select a floor","Modello indicativo, non il progetto esecutivo":"Indicative model, not the final construction design","Elenco di esempio. La disponibilità reale arriverà dal sistema vendite.":"Sample list. Live availability will come from the sales system.",
 "Residenza":"Residence","Piano":"Floor","Interni m²":"Interior m²","Terrazzo m²":"Terrace m²","Prezzo":"Price","Stato":"Status","Terra":"Ground","Su richiesta":"On request","Disponibile":"Available","Planimetria":"Floor plan","Prenotata":"Reserved","Venduta":"Sold","attico":"penthouse",
-"Nei dintorni":"Nearby","Stazione di Sturla":"Sturla station","Spiaggia di Sturla":"Sturla beach","Boccadasse":"Boccadasse","Passeggiata di Nervi":"Nervi seafront promenade","Stazione Brignole":"Brignole station","Piazza De Ferrari":"Piazza De Ferrari","Porto Antico":"Old Port","Aeroporto":"Airport",
+"Nei dintorni":"Nearby","Sturla è un quartiere residenziale del Levante genovese, tra Albaro e Quarto, dove il torrente Sturla arriva al mare. La stazione, i negozi di Via Sturla, le scuole e la spiaggia sono a pochi passi da casa. Boccadasse e Corso Italia si raggiungono a piedi, il centro città in circa un quarto d’ora d’auto.":"Sturla is a residential neighbourhood in eastern Genoa, between Albaro and Quarto, where the Sturla stream meets the sea. The station, the shops on Via Sturla, schools and the beach are a short walk from home. Boccadasse and Corso Italia are within walking distance, and the city centre is about a quarter of an hour by car.","Servizi vicini":"Nearby services","Mappa di Sturla e Genova con i luoghi e i servizi vicini":"Map of Sturla and Genoa with nearby places and services","Supermercato":"Supermarket","Stazione":"Train station","Liceo":"Secondary school","Palestra":"Gym","Ufficio postale":"Post office","Farmacia":"Pharmacy","Scuola primaria":"Primary school","Ospedale pediatrico":"Children’s hospital","Ospedale":"Hospital","La spesa di tutti i giorni in Via Sturla.":"Everyday grocery shopping on Via Sturla.","Liceo scientifico e classico statale in Via Sturla.":"State science and classics secondary school on Via Sturla.","Palestra in Via San Pio X.":"Gym on Via San Pio X.","Ufficio postale Genova 16 in Via Angelo Orsini.":"Genova 16 post office on Via Angelo Orsini.","Farmacia in Via dei Mille.":"Pharmacy on Via dei Mille.","Scuola primaria Govi e scuola dell’infanzia Cavallotti, in Via Felice Cavallotti.":"Govi primary school and Cavallotti nursery school, on Via Felice Cavallotti.","L’ospedale pediatrico di Genova, a Quarto.":"Genoa’s children’s hospital, in Quarto.","Il Policlinico San Martino, l’ospedale principale della città, con pronto soccorso.":"Policlinico San Martino, the city’s main hospital, with an emergency department.","Stazione di Sturla":"Sturla station","Spiaggia di Sturla":"Sturla beach","Boccadasse":"Boccadasse","Passeggiata di Nervi":"Nervi seafront promenade","Stazione Brignole":"Brignole station","Piazza De Ferrari":"Piazza De Ferrari","Porto Antico":"Old Port","Aeroporto":"Airport",
 "Treni regionali verso Brignole, Nervi e la Riviera di Levante.":"Regional trains to Brignole, Nervi and the Riviera di Levante.","Distanze in linea d’aria da Via Pelio, Sturla; tempi stimati su percorso stradale.":"Straight-line distances from Via Pelio, Sturla; times estimated along the street route.",
 "Quartiere":"Neighbourhood","Piano terra":"Ground floor","Giardini":"Private","privati":"gardens","Planimetrie in arrivo":"Floor plans coming soon","Bilocale":"One-bedroom","Trilocale":"Two-bedroom","Quadrilocale":"Three-bedroom","Attico":"Penthouse","pianta schematica":"schematic plan",
 "Soggiorno con cucina, una camera, un bagno e un balcone. Superficie da confermare.":"Living room with kitchen, one bedroom, one bathroom and a balcony. Floor area to be confirmed.",
